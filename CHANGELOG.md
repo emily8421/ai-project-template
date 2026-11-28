@@ -6,6 +6,17 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.80.0（2026-11-28）
+
+MINOR 单提案（meeting-minutes 派生项目回流 issue #587「派生项目 CI 样板库与可选件挂钩片段」，2026-11-28 triage 属实 + 校正 1（CI-2 脚本路径改为模板侧 `template-docs/examples/extract-diagrams.mjs`）；定位 = §6.2「适用性裁剪 + 显式声明」的执行辅助——§6.2 管「该配什么」，本提案给「怎么配」的抄得走的样例，不恢复 #332 退回的固定三件套）：
+
+- **新增 `template-docs/ci-snippets/`（4 文件，登记 `files_all`）**：`android.md`（Gradle test + lint，JDK / SDK 版本与 `libs.versions.toml` / `project-rules` §2.5 锁定衔接）、`web-node.md`（npm test + lint + build，内嵌「build 已覆盖 type check 不重复单跑」的 §6.2 声明措辞示例）、`python.md`（pytest + ruff，含破坏性 DB 测试 guard 测试侧位置提示衔接 §6.1）、`optional-hooks.md`（可选件挂钩首条 = 图表生成式镜像 `node template-docs/examples/extract-diagrams.mjs --check`，留扩展位）。每份片段头部强制三句话：样例非门禁 / 启用与豁免按 §6.2 声明 / 栈未定先选型不照抄。
+- **`ai/implementation-lifecycle-rules.md` §6.2 第 3 条补发现指针**：按栈 workflow 片段样例指向 `template-docs/ci-snippets/`。
+- **登记**：`template-sync.json` `files_all` 160→164；`scripts/sync-template.sh` 兜底数组同批 +4。
+- 边界（提案声明）：不改 `new-project.sh` 默认生成物；不新增 check-template / CI 强制断言；片段不设 freshness CI 校验（样例库性质，随模板版本演进维护）。
+
+验证：全量自检（`check-template.sh --summary`，同步文件存在性断言自动覆盖新 4 件）+ md-clean 触达面 + `git diff --check` + `bash -n` / JSON 可解析；MINOR 判据：`files_all` 新增下游采用面（CONTRIBUTING §4，样例库随模板下行到派生项目）；L3 e2e 豁免（纯样例文档 + 登记行，无骨架 / 规则语义触达）。
+
 ## v1.79.7（2026-11-28）
 
 PATCH 聚合（meeting-minutes 派生项目回流 issue #585~#590 批，2026-11-28 镜像入库 → C1 triage（6 提案逐引用核实：#585/#586/#590 属实；#587 校正 1；#589 校正 3 处落点重拟；#588 大校正——条目 3/6 已由 v1.76.0 #485 review-guide §1/§4 吸收、条目 2 图表子项已由 B 段覆盖，残差另立；维护者拍板分批采纳）→ 三实施 PR 聚合本版，MINOR 轮 #587 / #588 条目 5 / #589 各自版本另行）：

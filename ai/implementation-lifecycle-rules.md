@@ -145,7 +145,7 @@ Lean / 小工具项目可以采用最小验证包，但至少需要：一个可�
 
 1. **不与 L0 通用原则重复定义**：test / type / lint / build 的"是否必跑"在 §6 给 Gate 口径，"为什么跑 / 怎么写可测代码"在 `global-rules §2.1` L0（L0-8「CI 必须跑测试」用指针回指本节，不在两处重复定义）。
 2. **适用性裁剪 + 显式说明**：项目按形态声明适用的自动检查；不适用项（如无类型系统语言、build 已覆盖 type check、CLI 脚本无独立 test、纯文档 Sprint）必须显式说明理由，不得默认跳过或隐瞒。
-3. **声明位置**：选定的质量命令写在 `ai/project-rules.md §5` 或 `docs/05-tech-spec.md`；CI 具体落地由派生项目按栈自建，模板不预置跨语言通用 lint / type 命令。
+3. **声明位置**：选定的质量命令写在 `ai/project-rules.md §5` 或 `docs/05-tech-spec.md`；CI 具体落地由派生项目按栈自建，模板不预置跨语言通用 lint / type 命令。按栈的可复制 workflow 片段样例见 `template-docs/ci-snippets/`（样例非门禁，头部三句话约束随文件）。
 
 > 口径：任何有可执行代码的项目均适用；无代码项目（纯文档 / 纯配置）豁免。验证方式：`ai/project-rules.md §5` 或 `docs/05-tech-spec.md` 能查到项目声明的适用质量门与不适用项理由；CI 实际跑通的检查与声明一致。`web-fullstack-profile §9.4` 的「质量门按形态裁剪」指针指向本节。
 
