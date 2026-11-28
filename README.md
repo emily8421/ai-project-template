@@ -82,6 +82,8 @@ flowchart LR
 
 当前模板版本见 `VERSION`；完整记录见 `CHANGELOG.md`；维护者发布流程见 `MAINTAINERS.md`；模板治理见 `CONTRIBUTING.md`。
 
+**图形化管理台**：[tplmate](https://github.com/emily8421/tplmate)（独立 companion 仓）——模板生态治理资产的图形界面（manifest 驱动只读消费，「按钮 ≠ 授权」红线与控制台启动器同款）；规划依据见 `_governance/_proposals/TEMPLATE-UPGRADE-companion-console.md`。
+
 ## 根目录阅读地图（先看分区再看明细）
 
 本仓库有**三重身份**：被派生项目同步的**模板本体**、用自身方法论开发自身的**自举项目**、GitHub 上的**开源仓**。根目录条目按此分六区，看懂分区，目录就自解释了：
