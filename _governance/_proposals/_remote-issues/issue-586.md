@@ -1,7 +1,8 @@
 # GitHub Issue #586: TEMPLATE-UPGRADE：设计文档内流程触发词与状态机边的交叉一致性核对
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/586
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-11-28（吸收范围：v1.79.7 PR #594 (squash 092d0f4)；详见 issue 关闭评论）
 > Labels: proposal, from:meeting-minutes
 > Author: emily8421
 > Created: 2026-11-21T05:15:41Z

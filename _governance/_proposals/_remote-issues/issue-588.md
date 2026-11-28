@@ -1,7 +1,8 @@
 # GitHub Issue #588: TEMPLATE-UPGRADE：文档生成与阶段门禁机制强化（生成时挂钩 / 批次检查 / 评估触发 / 遵循率 / 确认分级 / 评估独立性）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/588
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-11-28（吸收范围：v1.79.7 PR #596 (条目 1/2/4) + v1.81.0 PR #599 (条目 5)；条目 3/6 已由 v1.76.0 #485 review-guide 吸收；详见 issue 关闭评论）
 > Labels: proposal, from:meeting-minutes
 > Author: emily8421
 > Created: 2026-11-21T05:16:02Z

@@ -1,7 +1,8 @@
 # GitHub Issue #585: TEMPLATE-UPGRADE：Sprint 引入新系统能力时的平台权限 / 清单声明核对
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/585
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-11-28（吸收范围：v1.79.7 PR #594 (squash 092d0f4)；详见 issue 关闭评论）
 > Labels: proposal, from:meeting-minutes
 > Author: emily8421
 > Created: 2026-11-21T05:15:39Z

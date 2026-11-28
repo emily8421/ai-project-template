@@ -1,7 +1,8 @@
 # GitHub Issue #589: TEMPLATE-UPGRADE：技术选型主流性评审规则与形态 profile 选型推荐约定
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/589
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-11-28（吸收范围：v1.82.0 PR #600 (squash 5a3a358)；详见 issue 关闭评论）
 > Labels: proposal, from:meeting-minutes
 > Author: emily8421
 > Created: 2026-11-21T05:16:04Z
