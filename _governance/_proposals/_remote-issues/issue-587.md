@@ -1,7 +1,8 @@
 # GitHub Issue #587: TEMPLATE-UPGRADE：派生项目 CI 样板库与可选件挂钩片段（样例库，非预置门禁）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/587
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-11-28（吸收范围：v1.80.0 PR #598 (squash b582027)；详见 issue 关闭评论）
 > Labels: proposal, from:meeting-minutes
 > Author: emily8421
 > Created: 2026-11-21T05:15:43Z

@@ -1,7 +1,8 @@
 # GitHub Issue #590: TEMPLATE-UPGRADE：sync-methodology 命令文件与 12-sync-template Prompt 去重（单一权威源）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/590
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-11-28（吸收范围：v1.79.7 PR #595 (squash efc5bf1)；详见 issue 关闭评论）
 > Labels: proposal, from:meeting-minutes
 > Author: emily8421
 > Created: 2026-11-21T05:16:06Z
