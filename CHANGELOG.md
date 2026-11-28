@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.79.7（2026-11-28）
+
+PATCH 聚合（meeting-minutes 派生项目回流 issue #585~#590 批，2026-11-28 镜像入库 → C1 triage（6 提案逐引用核实：#585/#586/#590 属实；#587 校正 1；#589 校正 3 处落点重拟；#588 大校正——条目 3/6 已由 v1.76.0 #485 review-guide §1/§4 吸收、条目 2 图表子项已由 B 段覆盖，残差另立；维护者拍板分批采纳）→ 三实施 PR 聚合本版，MINOR 轮 #587 / #588 条目 5 / #589 各自版本另行）：
+
+- **批 1 PR #594（#585/#586）**：`ai/implementation-lifecycle-rules.md` §5 方案要素新增「平台声明核对」advisory 检查项（新系统能力编码前核对平台权限与清单声明已登记）；§5.1 六问③补「流程触发与状态机交叉核对」（触发路径须有可达边、从属物同步）。
+- **批 2 PR #595（#590）**：`ai/commands/sync-methodology.md` 去重瘦身（81→44 行）——删除预检两阶段契约整段复写与 A13 判据矩阵表，执行流程 15 步收敛为 6 环节高层骨架，执行细节与门禁语义指向 `12-sync-template.md` / `derived-sync-report-template.md` 单一权威源；`ai/commands/README.md` 维护规则补自查口径（执行流程超约 10 步或 Prompt 段落级复写即收敛）。
+- **批 3 PR #596（#588 残差）**：`ai/prompts/docs/00-generate-or-complete-docs.md` 硬约束新增第 21 条「设计文档图表挂钩」（对照 §13 出图挂 `DIAG-*`，不留待事后审计）+ 修复硬约束编号重复（原有两个「12.」，20 条标到 19 → 重编号连续 1-21，全仓无外部编号引用实查）；`ai/prompts/review/10-docs-checklist.md` 新增 B1「多文档批次收口」聚合段（§10/§11/§6.2 总览落盘/§13 图表逐份/悬空 ID/逐文档确认≠体系评估）+ 附录「可选只读抽查命令」（只读非门禁）。
+- **issue 镜像入库**：`_governance/_proposals/_remote-issues/issue-585~590.md` 6 份（2026-11-21 远端 Created==Updated 实查，2026-11-28 镜像落盘；triage 输入来源，关闭后按吸收范围归档）。
+- **#588 条目 3/6 处置**：判定已被 v1.76.0 #485 吸收（`review-guide` §1 E4 强制行 / §4 交叉评审「评估执行与被评产物的生成分离」），不重复实施——避免同一要求双写（#590 自身主张）。
+
+验证：全量自检（`check-template.sh --summary`）+ md-clean 触达面 + `git diff --check` + 硬约束编号连续性实查（1-21 无重复）+ check-template 对 00 Prompt 断言为内容存在型（不受重编号影响，实查）；PATCH 豁免 L3 e2e（advisory 措辞增补 + 文档去重，无骨架 / 同步机制结构触达）。
+
 ## v1.79.6（2026-11-28）
 
 PATCH 单提案（模板自产提案 `TEMPLATE-UPGRADE-companion-console.md`「companion-console 图形交互管理台（独立解耦系统）」，2026-11-28 起草 → C1 triage 引用核实 7 过 / 校正 1 / 补强 1（governance-decoupling 状态失真订正，status-dashboard 同源失真随批订正）→ 维护者拍板「立即建仓」+ 显式豁免 launcher-menu §6 companion 触发条件（豁免理由留痕提案 §6 W-001）；命名 **tplmate** 经 GitHub 占用核查拍板（tpl 前缀极稀，gov 前缀因 government 误读弃））：
