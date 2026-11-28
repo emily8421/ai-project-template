@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.82.0（2026-11-28）
+
+MINOR 单提案（meeting-minutes 派生项目回流 issue #589「技术选型主流性评审与形态 profile 选型推荐约定」，2026-11-28 triage 实质成立但落点重拟 3 处校正：①「global-rules §5.4 UI 默认基线」不存在（实际为 `doc-standards/ui-prototype-strategy.md`）；②web-fullstack-profile §10 实为「承载方式默认判据」（模式同构、对象是 UI 承载）；③P1 原落点 global-rules L0 不成立（L0 为代码原则基线）→ 维护者拍板落点改 ADR 字段表 + tech-env-evaluation，不动 global-rules）：
+
+- **`ai/doc-standards/04-architecture.md` §5 ADR 最低字段表增「主流性评估」行**：默认主流优先（官方推荐 / 社区事实标准 / 活跃维护）；偏离须记录「主流为何不适配 + 更优理由」，不得静默偏离，注明核验时点与来源；详细结论可落 tech-env-evaluation 报告留指针，不新设报告类型；渐进适用，存量不追溯。表后注脚：形态特化判据在各 profile 按需演进（§10 先例）、跨项目经验走提案通道沉淀、不建模板级「权威技术目录」（提案 P3 缓行采纳）。
+- **`ai/prompts/review/20-tech-env-evaluation.md` 评估维度表增「选型主流性」行**：从「环境能不能跑」扩展到「该不该这么选」（含 AI 语料熟悉度维度）。
+- 边界：不改 global-rules；不新建 android-app-profile（无真实形态仓前不建）；P3 跨项目技术栈自动收集机制按提案缓行（运行 ≥3 项目 / ≥6 个月后按摩擦再评估）。
+
+验证：全量自检（`check-template.sh --summary`）+ md-clean 触达面 + `git diff --check`；MINOR 判据：新增下游行为要求（全部派生项目的新技术选型决策）；L3 e2e 豁免（字段表增行 + 评估维度增行，无骨架 / 流程结构触达）。
+
 ## v1.81.0（2026-11-28）
 
 MINOR 单提案（meeting-minutes 派生项目回流 issue #588 条目 5「待确认项分级 + 复核窗口」独立批，2026-11-28 triage：P0/P1/P2 语义已存在于 §6.2 门禁语义（提案未引），增量收窄为字段结构化 + 复核窗口机制；维护者拍板保守版——不做无人参与的自动闭合）：
