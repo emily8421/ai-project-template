@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.79.6（2026-11-28）
+
+PATCH 单提案（模板自产提案 `TEMPLATE-UPGRADE-companion-console.md`「companion-console 图形交互管理台（独立解耦系统）」，2026-11-28 起草 → C1 triage 引用核实 7 过 / 校正 1 / 补强 1（governance-decoupling 状态失真订正，status-dashboard 同源失真随批订正）→ 维护者拍板「立即建仓」+ 显式豁免 launcher-menu §6 companion 触发条件（豁免理由留痕提案 §6 W-001）；命名 **tplmate** 经 GitHub 占用核查拍板（tpl 前缀极稀，gov 前缀因 government 误读弃））：
+
+- **新增登记第 12 仓 `tplmate`**：模板生态图形化治理管理台——独立解耦载体，manifest 驱动纯只读消费治理资产（launcher-menu.json / TOOL / MECH 表 / registry / handoff），三层分工「遥控器（launcher）/ 仪表盘（status-dashboard）/ 图形台（tplmate）」并列不重叠；红线移植：按钮 ≠ 授权、UI 不直写权威层、默认不联网。`new-project.sh` 从 GitHub main 派生（init `7adf63c`，private emily8421/tplmate，基线 v1.79.5），需求 brief 入 `docs/inputs/`（PRD 待确认 7 项）。
+- **`README.md`「当前版本」区补一行指针**（tplmate 仓 + 提案路径）。
+- **`scripts/launcher-menu.json` description 补图形消费者声明**（tplmate 只读消费本清单；清单仍单一权威源，消费侧不直写；bash 按行解析约束不变）。
+- **提案文件同 PR 入库** `_governance/_proposals/`（模板仓侧落地 = 建仓 + 登记 + 指针 + 清单声明；companion 仓 PRD / 一期 MVP 进行中——启动器面板 + 状态面板先行（复用 status-dashboard §2.2 五层规格），终端嵌入二期，机制管理面板三期；MVP 落地后提案归档）。
+- 分期与 C1 分批：#585~#590 meeting-minutes 回流批与本轮分离，另轮独立 triage（一批一范围）；status-dashboard 控制台态维持 12-01 复盘点触发不变（W-5）。
+
+验证：全量自检（`check-template.sh --summary`）+ md-clean 触达面 + `git diff --check` + 启动器 `--list` 冒烟（JSON 可解析、bash 按行解析约束不受 description 追加影响）+ registry 对账 12 仓 MATCH；PATCH 豁免 L3 e2e（登记与指针类改动，无骨架 / 规则文件触达）。
+
 ## v1.79.5（2026-11-17）
 
 PATCH 单提案（模板自产提案 `TEMPLATE-UPGRADE-launcher-menu.md`「控制台启动器菜单——对话即界面的并列点选入口」，2026-11-17 同日起草 → C1 triage 核实属实（先期状态核实：现行版本无等价点选执行器，SOP / commands README 为文档地图形态）→ 维护者拍板「按建议执行」立项；W-001~W-004 按 AI 建议决议 + triage 校正 2 / 补强 2 随批吸收）：
