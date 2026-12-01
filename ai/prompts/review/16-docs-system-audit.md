@@ -24,7 +24,7 @@
 **使用后下一步**：确认后按 `ai/prompts/docs/04-edit-single-doc.md` 做最小变更回梳；若发现实现越界，用 `ai/prompts/review/03-project-review.md` 或 `ai/prompts/dev/05-fix-bug.md`。
 
 ```text
-请基于 ai/index.md 列出的规则文件（尤其 ai/document-lifecycle-rules.md）+ 本项目 docs/ 全部文档，做一次「文档体系全链路回溯审计」。
+请基于 ai/index.md 列出的规则文件（尤其 ai/document-lifecycle-rules.md）+ 本项目 docs/ 全部文档，做一次「文档体系全链路回溯审计」。同会话内已按 ai/index.md 任务路由读取、且此后未被修改的规则文件，按 ai/session-rules.md §3.2 复用，不重复整读；本清单按「本会话增量」执行（首次进入审计任务、规则文件被修改或同步后，仍按全量读取）。
 
 适用场景：项目已成型（完成若干 Sprint / Phase），用最新方法论回头审视整条 PLM 链路的合理性、可行性与一致性；或派生项目刚完成模板方法论同步，需要执行“同步后审计模式”。区别于 00（生成）/ 10（编码前验收）/ 19（阶段评估）/ 03（合规审查），本提示词是「事后全链路回溯」。
 

@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.83.5（2026-12-01）
+
+PATCH 单提案（tplmate 派生项目回流 issue #620「文档评估 Prompt 的同会话增量读取指针」，2026-12-01 triage 缺口属实；用户拍板「落地，含 16 同款」——超出提案原文最小边界同款扩展 16-docs-system-audit）：
+
+- **`ai/prompts/review/19-docs-evaluation.md`**：「请先阅读」清单首条后补一行同会话增量读取指针——已按 `ai/index.md` 任务路由读取、此后未被修改的规则文件按 `session-rules` §3.2 复用不重复整读（首次进入评估任务、规则被修改或同步后仍全量读取）。
+- **`ai/prompts/review/16-docs-system-audit.md`**：开头读取指令后补同款一行（triage 评估确认同款缺口，用户拍板扩展）。
+- 边界：复用既有 §3.2 机制，不新增第三套口径；triage 校正——`ai/index.md:29` 路由表脚注已有同会话复用总则，本版为执行点显式化补强（与 12-sync-template「diff 定向重读」先例同构），非从无到有。
+
+验证：全量自检 + md-clean 触达面 + `git diff --check`；patch 判据：Prompt 读取指令补强，无行为触发点 / 同步结构 / 断言变化；L3 e2e 豁免（PATCH 口径）。
+
 ## v1.83.4（2026-12-01）
 
 PATCH 单提案（LUMEN_demo_T2.1 派生项目回流 issue #610「续接记录 §6.1 rollup 自动执行 + 登记合并纪律 + 指标口径修正」，2026-12-01 triage 缺口属实——现行 §6.1 / §4 收尾自检仍为「提示 rollup」提示型口径，引用 #314 已实查 CLOSED；triage 校正 2：姊妹草案引用为来源仓本地草案、现行触发已是双口径故本版补的是口径收紧与覆盖面而非新增双口径；用户拍板「按提案落地」）：
