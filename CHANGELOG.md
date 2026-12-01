@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.83.1（2026-12-01）
+
+PATCH 单提案（模板维护者自产 `TEMPLATE-UPGRADE-status-dashboard`——2026-11-18 triage 候选留档，触发 = launcher dogfood 复盘点；2026-12-01 复盘点拍板**显式豁免转实施**：launcher 判据①②未达成（两周零实战）不构成反证，状态感知痛点有独立实证（单日 3+ 次手动五层聚合）；W-001~W-004 + W-5 全决议）：
+
+- **新增 `scripts/status-dashboard.ps1` + `status-dashboard.sh`（TOOL-STATUS-001）**：五层只读聚合——①版本（本仓 `VERSION`）②账本（复用 `check-registry-drift.ps1` 结论，不重新比对，W-003）③观察（本地未汇总 pitfall / hotspot 计数 + rollup 阈值提示）④会话（handoff 行动卡 `State` 行 + Updated-at / checkpoint 计数）⑤工作区（git 脏项 / stash / worktree 摘要）；数据源缺失降级显示不报错；退出码恒 0（advisory 展示）。
+- **登记与清单随动**：`scripts/README.md` §1（模板仓专用 5 类 6 文件 → 6 类 8 文件）+ §2.2 能力总览 + §2.3 运行契约增 `TOOL-STATUS-001` 行（v1.79.4 固定步：登记与改动同批）；`scripts/check-template.sh` 模板专用脚本边界断言枚举 +2；`launcher-menu.json` 菜单项 +1（script 类 scope=maintainer，清单指向 advisory 天然覆盖）。
+- **红线**：只读 + 展示 ≠ 授权（行动卡决策权不变，`State` 行原样透传、不复制「推荐下一步」）；默认不联网；W-002 模板仓专用不下行、不进 `template-sync.json`（无同步清单增量）；`.ps1` 纯 ASCII 源码、中文经数据源透传（launcher 先例）。
+
+验证：全量自检（新增 2 件模板专用脚本断言自动覆盖：存在 + 不回流 + Template-only notice）+ md-clean 触达面 + `git diff --check` + 双端冒烟 + 只读红线验证（运行前后 `git status` 零变化）；PATCH 判据：可选只读工具、默认行为不变、模板仓专用不触同步结构；L3 e2e 豁免（PATCH 口径）。
+
 ## v1.83.0（2026-12-01）
 
 MINOR 单提案（tplmate 派生项目回流 issue #604「项目术语集（glossary）管理机制」，2026-12-01 triage 引用核实全实——docs 白名单无 glossary、02-srs「（术语表位置）」悬空指针实证、提出方已完成真实试点；triage 校正 1：16-docs-system-audit 现无术语专查，本版为「新增条件检查项」而非提案表述的「对照物升级」；gmbl 未回流存料与本版结构冲突（A/B/C/D 四区 vs 五字段表），采五字段为准，gmbl 存料待按新结构改写再回流）：
