@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.82.1（2026-12-01）
+
+PATCH 单提案（gmbl_project 派生项目回流 issue #605「命令失败后的续接留痕不应被『失败即停』阻断」，2026-12-01 triage 属实——既有 spawn 类例外（v1.77.3）仅覆盖进程创建类错误，一般命令失败无同等边界；litmate 同主题提案已并入该 issue 评论，落点采 litmate 最小版 + AGENTS.md 入口指针，`ai/rules-core.md` §4 不动）：
+
+- **`ai/session-rules.md` §3.3 第 4 条（失败即停）**：停止范围收敛到失败域——同一失败域内的连续重试 + 依赖该失败结论才能安全执行的后续远端 / 写入 / 验证动作；与失败域互不依赖的登记 / 收尾类工作不因此阻塞；第 2 条高风险单步确认不变；spawn 分流句原文不动。
+- **`ai/session-rules.md` §3.3 第 7 条（续接可恢复）**：失败后独立登记边界——登记 / 收尾类工作闭列举（handoff / token-hotspots / pitfalls / 回复内收尾汇报）+「不依赖失败结论、不改变失败域处置」前置声明 + 受支持写入方式一次替代；写入结果分级（可写→记录失败事实、未验证项、下一步与 Git 锚点；确实不可写→回复内可复制最小续接摘要并标明「未落盘」，不得伪称落盘）。
+- **`AGENTS.md` Checkpoint 节拍失败条**：入口句补一行指针指向 `ai/session-rules.md` §3.3 第 4 / 7 条，防入口摘要把安全留痕解释成违例。
+
+边界：不放宽 push / PR / 合并 / 依赖安装等高风险确认门禁；不新增平行重试机制；`ai/rules-core.md` §4 不动（一般原则涵盖 spawn 特例，二者不冲突）。
+
+验证：全量自检（`check-template.sh --summary`）+ md-clean 触达面 + `git diff --check`；PATCH 判据：既有行为规则冲突边界澄清 + 有限例外，无新能力层级 / 下游采用面 / 同步结构变化（CONTRIBUTING §4 兼容性默认规则）；L3 e2e 豁免（PATCH 口径）。
+
 ## v1.82.0（2026-11-28）
 
 MINOR 单提案（meeting-minutes 派生项目回流 issue #589「技术选型主流性评审与形态 profile 选型推荐约定」，2026-11-28 triage 实质成立但落点重拟 3 处校正：①「global-rules §5.4 UI 默认基线」不存在（实际为 `doc-standards/ui-prototype-strategy.md`）；②web-fullstack-profile §10 实为「承载方式默认判据」（模式同构、对象是 UI 承载）；③P1 原落点 global-rules L0 不成立（L0 为代码原则基线）→ 维护者拍板落点改 ADR 字段表 + tech-env-evaluation，不动 global-rules）：
