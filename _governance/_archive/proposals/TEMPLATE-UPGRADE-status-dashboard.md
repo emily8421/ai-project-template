@@ -1,7 +1,7 @@
 # TEMPLATE-UPGRADE-status-dashboard 状态台（维护状态一屏只读聚合）
 
 > 来源：模板维护者（2026-11-18 会话起草；承接 launcher-menu W-004 决议「状态台不搭车，另立提案」）
-> 状态：排期实施（2026-12-01 launcher dogfood 复盘点拍板：显式豁免，随批实施——决议见 §7 W-5）
+> 状态：已落地（v1.83.1，PR #611 squash `ccbfd2b`，2026-12-01；W-001~W-004 + W-5 全决议见 §7）
 > 目标版本：待确认
 > Release impact：patch（AI 建议，待维护者确认）
 > Release strategy：单独发布（草案先行；实施时机见 §6 / W-001，默认待 dogfood 证据或显式豁免拍板）
