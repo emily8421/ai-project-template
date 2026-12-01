@@ -160,7 +160,7 @@ ProjectName/
 
 `docs/` 核心文档固定编号 `00-09`，编号本身不因项目而变；其中 `00-05`、`08`、`09` 对所有项目必备，
 `06-db-design`、`07-api-spec` 按项目形态决定（无持久化 / 无对外接口的项目可省略，
-并在 `ai/project-rules.md` §3 声明）。`docs/` 根目录只放 `README.md` 与 `00-09` 核心文档；
+并在 `ai/project-rules.md` §3 声明）。`docs/` 根目录只放 `README.md`、`00-09` 核心文档与可选的 `glossary.md`（项目术语集，落点与结构见 `ai/document-lifecycle-rules.md` §7.2）；
 额外项目文档必须按 `docs/README.md` 放入 `vision/`、`inputs/`、`design/`、`decisions/`、`research/`、`env/`、`meetings/`、`archive/` 等子目录，
 不占用、不挪动 `00-09` 编号，禁止把新增文档直接堆到 `docs/` 根目录。
 

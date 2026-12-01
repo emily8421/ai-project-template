@@ -6,6 +6,19 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.83.0（2026-12-01）
+
+MINOR 单提案（tplmate 派生项目回流 issue #604「项目术语集（glossary）管理机制」，2026-12-01 triage 引用核实全实——docs 白名单无 glossary、02-srs「（术语表位置）」悬空指针实证、提出方已完成真实试点；triage 校正 1：16-docs-system-audit 现无术语专查，本版为「新增条件检查项」而非提案表述的「对照物升级」；gmbl 未回流存料与本版结构冲突（A/B/C/D 四区 vs 五字段表），采五字段为准，gmbl 存料待按新结构改写再回流）：
+
+- **`ai/document-lifecycle-rules.md` 新增 §7.2「项目术语集（docs/glossary.md）」**：落点（项目产出区唯一权威源，与 `template-docs/glossary.md` 模板词汇索引分层不混写）+ 五字段表结构（术语 / 定义 / 同义词与禁用别名 / 来源锚点 / 状态）+ 三触发点（需求阶段建种子 / 生成精修查登 / 评审对照）+ 变更传播指向 §9 + 力度建议默认无断言、Lean 可裁剪。
+- **docs 根目录白名单增补 `glossary.md`（可选）**：`ai/global-rules.md` §5 与 `docs/README.md` §4 同步措辞。
+- **02-srs 悬空指针落点明确**：`template-docs/docs-scaffold/02-srs.md` §0.1.1「定义」指向 `docs/glossary.md`；`ai/doc-standards/02-srs.md` 概述章「定义」字段同步。
+- **生成 / 精修触发**：`ai/prompts/docs/00` 增硬约束条 20、`ai/prompts/docs/04` 增条 19——新概念首现查术语集、无则登记候选（定义 + 来源锚点）、歧义 / 高频术语人工确认转已确认。
+- **评审对照**：`ai/prompts/review/16` 增维度 10（条件项）、`24` 表述语气条补对照句——启用术语集的项目以其为权威对照，未启用维持 §10 泛化检查并可建议补建。
+- 边界：`docs/glossary.md` 本身是项目件**不入** `template-sync.json`（只改规则与 scaffold，无新增同步文件）；存量派生项目不追溯改写，渐进适用；不新增命令入口。
+
+验证：全量自检（`check-template.sh --summary`）+ md-clean 触达面 + `git diff --check` + L3 e2e（R1-R3 自动回归，R4-R6 触达面豁免）；MINOR 判据：新增下游行为触发点（全部派生项目的文档生成 / 精修 / 评审环节）+ docs 根目录白名单变化。
+
 ## v1.82.1（2026-12-01）
 
 PATCH 单提案（gmbl_project 派生项目回流 issue #605「命令失败后的续接留痕不应被『失败即停』阻断」，2026-12-01 triage 属实——既有 spawn 类例外（v1.77.3）仅覆盖进程创建类错误，一般命令失败无同等边界；litmate 同主题提案已并入该 issue 评论，落点采 litmate 最小版 + AGENTS.md 入口指针，`ai/rules-core.md` §4 不动）：
