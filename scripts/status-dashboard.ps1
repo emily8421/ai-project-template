@@ -48,15 +48,20 @@ if (Test-Path -LiteralPath $driftTool -PathType Leaf) {
 }
 
 # [3] observation layer: unsummarized local single records (rollup threshold 3, session-rules 4.2/4.3).
-# The Chinese marker is built from char codes so this source stays ASCII-only.
+# Marker-line parsing (v1.83.3): only a marker line starting with "- " + hui-zong-zhuang-tai
+# counts; body text mentioning the marker words must not be counted (first-run false positives:
+# rollup-task records quote the words in prose and were miscounted).
+# The Chinese markers are built from char codes so this source stays ASCII-only.
 $zt = [string]::Join('', @([char]0x6C47, [char]0x603B, [char]0x72B6, [char]0x6001))  # hui-zong zhuang-tai
 $wz = [string]::Join('', @([char]0x672A, [char]0x6C47, [char]0x603B))                # wei hui-zong
+$markerPrefix = '- ' + $zt
 function Count-Unsummarized([string]$dirPath) {
     if (-not (Test-Path -LiteralPath $dirPath)) { return -1 }
     $n = 0
     Get-ChildItem -LiteralPath $dirPath -Filter '*.md' -File | ForEach-Object {
-        $txt = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
-        if ($txt.Contains($zt) -and $txt.Contains($wz)) { $n++ }
+        $lines = [System.IO.File]::ReadAllLines($_.FullName, [System.Text.Encoding]::UTF8)
+        $marker = $lines | Where-Object { ('{0}' -f $_).TrimStart().StartsWith($markerPrefix) } | Select-Object -First 1
+        if ($null -ne $marker -and ('{0}' -f $marker).Contains($wz)) { $n++ }
     }
     return $n
 }

@@ -54,7 +54,11 @@ count_unsummarized() {
   local f
   for f in "$dir"/*.md; do
     [[ -e "$f" ]] || continue
-    if grep -q '汇总状态' "$f" 2>/dev/null && grep -q '未汇总' "$f" 2>/dev/null; then
+    # Marker-line parsing (v1.83.3): only a marker line starting with "- 汇总状态" counts;
+    # body mentions of the marker words must not be counted (first-run false positives).
+    local marker
+    marker="$(grep -E '^[[:space:]]*-[[:space:]]*汇总状态' "$f" 2>/dev/null | head -n 1)"
+    if [[ -n "$marker" && "$marker" == *未汇总* ]]; then
       n=$((n + 1))
     fi
   done
