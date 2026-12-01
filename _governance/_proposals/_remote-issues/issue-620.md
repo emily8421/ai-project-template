@@ -1,7 +1,8 @@
 # GitHub Issue #620: TEMPLATE-UPGRADE：文档评估 Prompt 的同会话增量读取指针（19-docs-evaluation）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/620
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-12-01（吸收范围：v1.83.5 PR #622 (squash 9dd3098)；详见 issue 关闭评论）
 > Labels: proposal, from:tplmate
 > Author: emily8421
 > Created: 2026-12-01T13:24:34Z
