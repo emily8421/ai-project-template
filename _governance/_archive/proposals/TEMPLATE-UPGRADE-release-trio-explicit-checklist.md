@@ -1,7 +1,7 @@
 # TEMPLATE-UPGRADE：发版三件套显式化——MAINTAINERS 发版 checklist 与 CONTRIBUTING 版本纪律措辞补全
 
 > 来源：模板维护者（三犯立案：发版三件套漏件家族第三次触发，2026-12-01 立案）
-> 状态：候选（待 triage）
+> 状态：已落地（v1.83.2，PR #614 squash `112fcbf`，2026-12-01；#613 三犯立案当轮同会话 triage → 实施）
 > 目标版本：待确认
 > Release impact：patch（AI 建议，待维护者确认）
 > Release strategy：单独发布（小文案补强，可随下一维护窗口聚合）
