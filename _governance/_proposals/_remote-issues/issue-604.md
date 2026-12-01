@@ -1,7 +1,8 @@
 # GitHub Issue #604: 提案：项目术语集（glossary）管理机制——落点、结构与派生执行触发点
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/604
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-12-01（吸收范围：v1.83.0 PR #608 (squash 7c22d8b)；详见 issue 关闭评论）
 > Labels: proposal, from:tplmate
 > Author: emily8421
 > Created: 2026-11-30T12:36:39Z

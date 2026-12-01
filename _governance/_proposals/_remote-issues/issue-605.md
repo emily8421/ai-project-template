@@ -1,7 +1,8 @@
 # GitHub Issue #605: TEMPLATE-UPGRADE: 命令失败后的续接留痕不应被「失败即停」阻断
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/605
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-12-01（吸收范围：v1.82.1 PR #607 (squash d32533f)；详见 issue 关闭评论）
 > Labels: proposal, from:gmbl_project
 > Author: emily8421
 > Created: 2026-12-01T03:43:38Z
