@@ -47,7 +47,7 @@
 3. 判断版本影响：提案收件箱增长不触发版本递增；只有合并到同步范围内、会改变模板行为或下游同步判断的 PR，才判断 `PATCH / MINOR / MAJOR`。兼容、可选、默认行为不变的增强默认从 `patch` 判断；只有新增能力层级 / 下游采用面 / 同步结构 / 推荐流程变化时才升为 `minor`。
 4. 判断发布策略：阻塞同步、安全 / 数据 / 权限 / 同步脚本风险、CI 或模板不可用问题走即时发布；同主题文档模板、README 导航、自检断言、术语表、示例增强可聚合为一个发布边界。
 5. 若 `Release impact` 不是 `none`，更新根目录 `VERSION`。
-6. 若递增版本，更新 `CHANGELOG.md`，确保包含当前 `VERSION`；同主题多 Batch 用短摘要 + 子弹列表，不把候选池写入已发布成果。
+6. 若递增版本，**发版三件套同批更新**：根 `VERSION` + `CHANGELOG.md` + `CHANGELOG-PLAIN.md`（三处顶部版本一致）；同主题多 Batch 用短摘要 + 子弹列表，不把候选池写入已发布成果。
 7. 若新增 / 删除下行同步方法论文件，更新 `template-sync.json`；若改动 `docs/00-09` 撰写规范，确认 `check-template.sh` 的 doc-standards 镜像自检（`require_doc_standards_mirror`）通过。
 8. 若本次改动引入新治理机制或新脚本工具，当场登记 `template-docs/capability-packages.md` §4（MECH 表，回答准入四问）或 `scripts/README.md` §2（TOOL 表），并刷新受影响行的「最近审计」列；登记与改动同批提交，不留「已上线未登记」中间态（首轮审计 R1 实证：#485 v1.76.0 落地后漏登 MECH 表，2026-11-16 R1 检出补登）。
 9. 若改变用户入口，保持 `README.md` 的「快速开始」三入口可读，不塞入维护者细节。

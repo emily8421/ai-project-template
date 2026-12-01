@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.83.2（2026-12-01）
+
+PATCH 单提案（模板维护者自产 `TEMPLATE-UPGRADE-release-trio-explicit-checklist`——三犯立案当轮同会话 triage → 实施；家族三次触发（2026-11-09 / 11-15 / 12-01）均被 v1.75.5 断言 fail-visible 拦截，检测侧已闭环，本版补写入侧执行节点措辞）：
+
+- **`MAINTAINERS.md` §3 发版 checklist 第 6 条**：措辞显式化为「发版三件套同批更新：根 `VERSION` + `CHANGELOG.md` + `CHANGELOG-PLAIN.md`（三处顶部版本一致）」——执行节点按 checklist 字面执行即覆盖三件。
+- **`CONTRIBUTING.md` §4 版本纪律末条**：补「模板仓存在 `CHANGELOG-PLAIN.md` 时三件套同批更新」措辞，与 MAINTAINERS 同批（单一语义源两处同步，防双写漂移）。
+- 边界：不新增 check-template 断言 / 发版步骤 / 门禁（检测侧 v1.75.5 已闭环）；不触派生侧 implementation-lifecycle §7.1（已有条件措辞）；「家族零第四犯」为观察口径，不设专门门禁（反过度治理）。
+
+验证：全量自检 + md-clean 触达面 + `git diff --check`；patch 判据：治理说明补强，无断言 / 同步结构 / 下游必做流程变化；L3 e2e 豁免（PATCH 口径）。
+
 ## v1.83.1（2026-12-01）
 
 PATCH 单提案（模板维护者自产 `TEMPLATE-UPGRADE-status-dashboard`——2026-11-18 triage 候选留档，触发 = launcher dogfood 复盘点；2026-12-01 复盘点拍板**显式豁免转实施**：launcher 判据①②未达成（两周零实战）不构成反证，状态感知痛点有独立实证（单日 3+ 次手动五层聚合）；W-001~W-004 + W-5 全决议）：
