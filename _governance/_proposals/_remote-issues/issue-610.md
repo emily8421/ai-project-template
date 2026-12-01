@@ -1,7 +1,8 @@
 # GitHub Issue #610: TEMPLATE-UPGRADE：续接记录 §6.1 rollup 自动执行 + 登记合并纪律 + 指标口径修正——防提示型瘦身机制裁决拖延期无限膨胀
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/610
-> State: OPEN
+> State: CLOSED
+> Closed: 2026-12-01（吸收范围：v1.83.4 PR #621 (squash 704a4c6)；详见 issue 关闭评论）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-01T06:15:48Z
