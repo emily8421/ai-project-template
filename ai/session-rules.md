@@ -214,9 +214,9 @@ token hotspot 是可选的 AI 协作观察记录，用于记录上下文读取�
 
 ### 4.2 累计 summary 触发（rollup）
 
-单条 hotspot 记录在本地累计后，应主动提示阶段性汇总，提炼出入库的 `SUMMARY.md`，避免重复热点分散、不回流。**汇总循环**：本地攒若干条单条 → 提炼成 SUMMARY 入库 → 本地单条可清理 / 归档。AI 收尾自检（§4 触发点）时顺带核对本地未汇总计数；累计 ≥3 份即按 rollup 流程提示，不靠事后想起。
+单条 hotspot 记录在本地累计后，达阈值即自动执行本地提炼 staging，入库仍需人工确认，避免重复热点分散、不回流。**汇总循环**：本地攒若干条单条 → 自动提炼为 staging 草稿（本地）→ 用户点单确认后入库 SUMMARY → 本地单条可清理 / 归档。AI 收尾自检（§4 触发点）时顺带核对本地未汇总计数；累计 ≥3 份即按下方触发条目自动执行 staging，不靠事后想起、不挂项等待裁决。
 
-- 当本地 `.ai/token-hotspots/` 有 **3 份及以上未被 summary 覆盖**的记录时，AI 在相关任务收尾前应提示“已有多份 token hotspot 记录，建议生成 / 更新阶段性 summary”，并询问是否把提炼结论写入入库路径 `_governance/ai-records/token-hotspots/SUMMARY.md`（单条仍留本地）。
+- 当本地 `.ai/token-hotspots/` 达到 rollup 阈值（**未被 staging 草稿纳入的本地记录 ≥3 份**）时，AI 在当次收尾**自动执行本地提炼 staging**，不挂项等待裁决：①结论草稿写 `.ai/token-hotspots/pending-summary-draft.md`（gitignored，结构与本节 SUMMARY 最小结构一致）；已提炼单条标注「已纳入本地草稿（待入库）」并归档至 `.ai/token-hotspots-archive/`（gitignored，类比 §4.3 `.ai/pitfalls-archive/` 既有口径，归档而非删除）；后续新增记录再次达阈值时在既有草稿上追加，不重建。②staging 后本地未汇总计数清零，挂项不再复发。③收尾汇报一行带过：staging 完成份数 + 草稿路径 + 「可随时点单入库」提示，不设独立确认步骤。④**入库维持人工**：`_governance/ai-records/token-hotspots/SUMMARY.md` 的写入保持「识别并询问」不变——用户确认入库时，AI 以 staging 草稿为底稿提交审阅（去敏核对 + PR），不再重新提炼；草稿与入库 SUMMARY 的一致性由入库时人工核对兜底。⑤同一会话 / 同一天多批次只做一次 staging，不逐批执行（登记合并纪律同款）。
 - 若已有 `SUMMARY.md`，且上次 summary 后本地又新增 **3 份及以上**记录，AI 应提示更新。
 - 若用户显式询问 token 消耗、hotspot 机制、“为什么没有 summary”或要求“分析 hotspots / 形成 summary”，AI 可直接按授权生成 / 更新。
 - summary（入库）的写入边界严于单条：默认识别并询问，不得静默创建 / 修改；首次创建或更新 `SUMMARY.md` 前需说明目标路径、内容类别和隐私过滤口径，并按 `ai/project-rules.md` §6 取得确认。
@@ -284,7 +284,7 @@ pitfall observation log 是可选的 AI 协作观察记录，与 §4.1 token-hot
 
 **累计汇总触发（rollup，类比 §4.2）**：
 
-- 当本地 `.ai/pitfalls/` 有 **3 份及以上未被 summary 覆盖**的记录时，AI 在相关任务收尾前应提示“已有多份 pitfall 记录，建议生成 / 更新阶段性 summary”，并询问是否把提炼结论写入入库路径 `_governance/ai-records/pitfalls/SUMMARY.md`（单条仍留本地）。
+- 当本地 `.ai/pitfalls/` 达到 rollup 阈值（**未被 staging 草稿纳入的本地记录 ≥3 份**）时，AI 在当次收尾**自动执行本地提炼 staging**，不挂项等待裁决：①结论草稿写 `.ai/pitfalls/pending-summary-draft.md`（gitignored，结构与 §4.2 的 SUMMARY 最小结构同构，条目按本节字段）；已提炼单条标注「已纳入本地草稿（待入库）」并归档至 `.ai/pitfalls-archive/`（gitignored，归档而非删除）；后续新增记录再次达阈值时在既有草稿上追加，不重建。②staging 后本地未汇总计数清零，挂项不再复发。③收尾汇报一行带过：staging 完成份数 + 草稿路径 + 「可随时点单入库」提示，不设独立确认步骤。④**入库维持人工**：`_governance/ai-records/pitfalls/SUMMARY.md` 的写入保持「识别并询问」不变（本节下条入库写入边界不变）——用户确认入库时，AI 以 staging 草稿为底稿提交审阅（去敏核对 + PR），不再重新提炼；草稿与入库 SUMMARY 的一致性由入库时人工核对兜底。⑤同一会话 / 同一天多批次只做一次 staging，不逐批执行（登记合并纪律同款）。
 - summary（入库）的写入边界严于单条：默认识别并询问，不得静默创建 / 修改；首次创建或更新 `SUMMARY.md` 前需说明目标路径、内容类别和隐私过滤口径，并按 `ai/project-rules.md` §6 取得确认。
 - 可通用的归纳去向 `_governance/_proposals/TEMPLATE-UPGRADE-*.md` 回流模板；项目专属的留项目 `docs/decisions/` 或项目本地日志。已转提案的记录不重复作为同一问题的 summary 输入。
 
