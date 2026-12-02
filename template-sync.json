@@ -55,6 +55,7 @@
     "template-docs/templates/ui-brief-intake-template.md",
     "template-docs/templates/frontend-ui-reference-analysis-template.md",
     "template-docs/templates/release-closing-checklist-template.md",
+    "template-docs/templates/cdp-probe-pitfalls.md",
     "template-docs/examples/extract-diagrams.mjs",
     "template-docs/ui-knowledge/README.md",
     "template-docs/ui-knowledge/source-registry.md",

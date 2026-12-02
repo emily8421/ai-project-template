@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.85.0（2026-12-02）
+
+MINOR 单提案（LUMEN_demo_T2.1 issue #625「CDP 浏览器探针通用坑清单——四则高频假信号防误判口径」，用户已拍板回流；单日四坑实锤、约 15 轮探针重跑 15-30k token 量级；2026-12-02 C1 triage 引用失真校正 1 处（见下）；用户拍板「按推荐执行」）：
+
+- **新增 `template-docs/templates/cdp-probe-pitfalls.md`**：浏览器探针运行后假信号判读四则——①隐藏 DOM 副本吞噬 focus（防：可见性过滤查询）；②无头 CDP Enter 不触发 button 原生激活（防：JS click 等价路径并注明理由）；③重渲染替换焦点节点 + disabled 快照（防：固定帧数逐帧补聚焦跳 disabled）；④computed 声明字符串 ≠ 生效值（防：以 size / rects 类生效属性断言）；共性原则「先取证假设再跑全量断言」；无断言无门禁（判读语义无法机械化）。
+- **`template-docs/profiles/web-fullstack-profile.md`**：WSG 表后一行指针单向指向判读卡——写前设计权威仍在 WSG-005 / `docs/09-verification.md`。
+- **`template-sync.json`**：`files_all` +1（MINOR 判据）。
+- **triage 校正 1**：提案称「模板探针三查」为模板既有机制，实查模板全域零命中——系 LUMEN 项目侧实践误标；按先期核实纪律（#485 悬空引用先例）改述为「部分派生项目的写前自查实践」，指针锚点改挂确实存在的 WSG-005；校正随关闭评论说明。
+- 边界：无强制行为变化——判读参考卡派生项目按需启用；探针设计权威不变。
+
+验证：L3 e2e 自动回归 + 全量自检 + md-clean 触达面 + `git diff --check`；minor 判据：同步清单新增模板文件。
+
 ## v1.84.0（2026-12-02）
 
 MINOR 单提案（LUMEN_demo_T2.1 issue #624「版本收口锚点速查清单模板化」，用户已拍板回流；2026-12-02 C1 triage 落点核实属实——templates 目录无收口清单、§7.1 回写职责表在位可挂单向指针；用户拍板「按推荐执行」）：
