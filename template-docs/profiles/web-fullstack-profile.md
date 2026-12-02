@@ -35,6 +35,8 @@
 | WSG-005 验证入口 | 前端构建 / lint、后端测试、API smoke、浏览器 smoke、关键 viewport / 权限路径有最小命令或人工步骤 | `docs/09-verification.md` |
 | WSG-006 UI 链路对齐 | UI brief、experience brief、frontend-interaction、UI 原型策略与实现 Sprint 的关系明确 | `docs/design/*` / `docs/08-dev-plan.md` |
 
+> 浏览器 smoke / CDP 探针**运行后**的假信号判读（隐藏 DOM 副本吞 focus、无头 Enter 不触发原生激活、重渲染焦点丢失与 disabled 快照、computed 声明 ≠ 生效值）见 `template-docs/templates/cdp-probe-pitfalls.md`；探针编写前设计核对仍以 WSG-005 验证入口与 `docs/09-verification.md` 为准。
+
 ## 4. 推荐目录边界（可裁剪）
 
 ```text
