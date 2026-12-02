@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.84.0（2026-12-02）
+
+MINOR 单提案（LUMEN_demo_T2.1 issue #624「版本收口锚点速查清单模板化」，用户已拍板回流；2026-12-02 C1 triage 落点核实属实——templates 目录无收口清单、§7.1 回写职责表在位可挂单向指针；用户拍板「按推荐执行」）：
+
+- **新增 `template-docs/templates/release-closing-checklist-template.md`**：派生项目版本收口的逐件执行速查卡兼完整性核对器——必做件表（VERSION / CHANGELOG 顶条与 PLAIN 成对 / 演进链追加含单行巨段链禁拼接坑 / 验收记录小节顺延 / 任务卡回填五要素）+ 按需件表（契约、schema、需求层、棘轮基线、入口刷新、评估落盘、UI 基线、多端壳版本去形态化示例行）+ 版本判定速查 + 维护约定（以最新实批回填自愈，无自检断言）。
+- **`ai/implementation-lifecycle-rules.md` §7.1**：尾部一行指针单向指向速查卡——职责权威仍在 §7.1，卡只管「写在哪、什么格式、有什么坑」，不复制职责判定。
+- **`template-sync.json`**：`files_all` +1（同步范围结构新增，MINOR 判据）。
+- 实施校正：文件名按 templates 目录既有惯例定为 `release-closing-checklist-template.md`（提案原名 `*.template.md`）。
+- 边界：无强制行为变化——速查卡派生项目按需启用；与 MAINTAINERS §3 发布 Checklist（模板仓专用不下行）受众不重叠。
+
+验证：L3 e2e 自动回归 + 全量自检 + md-clean 触达面 + `git diff --check`；minor 判据：同步清单新增模板文件。
+
 ## v1.83.7（2026-12-02）
 
 PATCH 单提案（LumiOne-Framework issue #629「Codex CLI 在 PowerShell 下的多行补丁参数失败分流」，2026-12-02 C1 triage 缺口属实——执行层规则零覆盖，母仓 2026-11-07 pitfall 已实锤同根因（`.bat` 包装器 `%*` 转发失真 → 直调原生补丁入口成功）但未升格为执行规则；用户拍板「按推荐执行」；triage 校正 1：提案拟改的 ai-cli-setup 落点经核实已有同款症状行（v1.77.3 症状速查表「补丁 End Patch 类报错」行，处置口径一致），按先期核实纪律不重复改写，落点收敛为 rules-core §4 单点 + 既有症状表指针）：
