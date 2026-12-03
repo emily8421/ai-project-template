@@ -1,7 +1,7 @@
 # TEMPLATE-UPGRADE：评审范围确认门 + 需求 / 设计语义评审机制
 
 > 来源：tplmate（emily8421/tplmate）派生项目回流（issue #646）
-> 状态：处理中（2026-12-03 C1 triage 完成；落点核实全部属实，拍板拆 3 批实施）
+> 状态：已落地并归档（Batch 1 = v1.85.3 PR #647 squash `a78b259`；Batch 2 = v1.86.0 PR #648 squash `a357c65`；issue #646 已关闭附锚点；2026-12-03 归档，归档移动与索引表登记同批）
 > 目标版本：Batch 1 = PATCH（评审范围确认门）；Batch 2 = MINOR（需求 / 设计语义评审 prompt）；Batch 3 = 归档（无版本）
 > Release impact：patch + minor（分批；AI 建议，维护者已拍板 2026-12-03）
 > Release strategy：同主题聚合、拆双版本——PATCH 确认门先行 + MINOR 语义评审方法，归档批不递增版本
