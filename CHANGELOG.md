@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.85.3（2026-12-03）
+
+PATCH 单提案 Batch 1（tplmate issue #646「评审范围确认门 + 需求 / 设计语义评审机制」前半——确认门先行，2026-12-03 C1 triage 落点核实全部属实；用户拍板拆 3 批：本批 PATCH 确认门 / 下一批 MINOR 语义评审 prompt / 末批归档）：
+
+- **`ai/commands/docs-system-audit.md` / `docs-checklist.md` / `docs-evaluation.md`**：执行流程各新增第 0 步「评审范围确认门」——执行前输出评审范围声明（评审对象、维度（结构 / 语义 / 两者）、是否分需求与设计轮次、输出物与落盘位置、预计深度），等用户确认后再执行后续步骤；自然语言触发评审且范围不明时，优先建议经 `scenario` 元命令产出引导计划确认后再路由（不新造机制，挂接既有元命令语义）。
+- **提案入库**：`_governance/_proposals/TEMPLATE-UPGRADE-review-scope-gate-semantic-review.md`（#646 全文落盘；去重章节补 `ai/review-guide.md` 总纲互补关系——triage 补强 ①）。
+- 边界：只加范围对齐步，不改三命令审计 / 检查 / 评估维度与既有断言；语义评审方法随 Batch 2（MINOR）落地；与 `docs-system-audit`「同步后审计模式」不冲突（确认门只确认范围）。
+
+验证：全量自检 + md-clean 触达面 + `git diff --check`；patch 判据：命令流程小步补强，无默认行为 / 同步结构 / 断言变化（对齐 v1.83.x 同族先例）。
+
 ## v1.85.2（2026-12-02）
 
 PATCH 单提案（gmbl_project issue #636「观察记录（hotspot / pitfall）本地提炼 staging 自动执行——summary 入库『识别并询问』边界不变」，2026-12-02 C1 triage 缺口属实——§4.2 / §4.3 达阈值仍为「提示 + 询问」，本地提炼无独立自动时点，与 v1.83.4 §6.1 handoff rollup 自动执行同族不对称；用户拍板按提案 §3 原样落地，跨仓实例声明经提案方确认属实）：
