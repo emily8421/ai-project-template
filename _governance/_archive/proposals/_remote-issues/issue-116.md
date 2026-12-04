@@ -1,4 +1,4 @@
-﻿# GitHub Issue #116: TEMPLATE-UPGRADE: `docs/design/*` 通用详细设计文档规范
+# GitHub Issue #116: TEMPLATE-UPGRADE: `docs/design/*` 通用详细设计文档规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/116
 > State: open

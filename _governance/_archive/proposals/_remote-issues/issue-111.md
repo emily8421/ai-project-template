@@ -1,4 +1,4 @@
-﻿# GitHub Issue #111: TEMPLATE-UPGRADE: 文档体系分批审计与模板提案工作流
+# GitHub Issue #111: TEMPLATE-UPGRADE: 文档体系分批审计与模板提案工作流
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/111
 > State: open

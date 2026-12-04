@@ -1,4 +1,4 @@
-﻿# GitHub Issue #131: TEMPLATE-UPGRADE: 新增 UI 原型策略与可视化验收门禁
+# GitHub Issue #131: TEMPLATE-UPGRADE: 新增 UI 原型策略与可视化验收门禁
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/131
 > State: open

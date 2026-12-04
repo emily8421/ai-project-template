@@ -1,4 +1,4 @@
-﻿# GitHub Issue #105: TEMPLATE-UPGRADE: 细化 00-03 需求链文档规范
+# GitHub Issue #105: TEMPLATE-UPGRADE: 细化 00-03 需求链文档规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/105
 > State: open

@@ -1,4 +1,4 @@
-﻿# GitHub Issue #112: TEMPLATE-UPGRADE: 00-03 需求链健康度、状态传播与兼容补齐规范
+# GitHub Issue #112: TEMPLATE-UPGRADE: 00-03 需求链健康度、状态传播与兼容补齐规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/112
 > State: open
