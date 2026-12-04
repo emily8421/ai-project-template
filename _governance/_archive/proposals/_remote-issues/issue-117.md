@@ -1,4 +1,4 @@
-﻿# GitHub Issue #117: TEMPLATE-UPGRADE: Mock / 降级 / 权限安全 / 高风险能力横切状态规范
+# GitHub Issue #117: TEMPLATE-UPGRADE: Mock / 降级 / 权限安全 / 高风险能力横切状态规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/117
 > State: open

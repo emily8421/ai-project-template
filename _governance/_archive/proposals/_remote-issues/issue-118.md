@@ -1,4 +1,4 @@
-﻿# GitHub Issue #118: TEMPLATE-UPGRADE: A13 场景完整闭环说法补充
+# GitHub Issue #118: TEMPLATE-UPGRADE: A13 场景完整闭环说法补充
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/118
 > State: open

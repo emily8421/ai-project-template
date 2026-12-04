@@ -1,4 +1,4 @@
-﻿# GitHub Issue #114: TEMPLATE-UPGRADE: 06-07 DB / API 契约状态与升阶段规范
+# GitHub Issue #114: TEMPLATE-UPGRADE: 06-07 DB / API 契约状态与升阶段规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/114
 > State: open

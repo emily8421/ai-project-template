@@ -1,4 +1,4 @@
-﻿# GitHub Issue #107: TEMPLATE-UPGRADE: 细化 06-07 DB / API 契约文档规范
+# GitHub Issue #107: TEMPLATE-UPGRADE: 细化 06-07 DB / API 契约文档规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/107
 > State: open

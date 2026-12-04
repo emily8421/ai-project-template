@@ -1,4 +1,4 @@
-﻿# GitHub Issue #115: TEMPLATE-UPGRADE: 08-09 开发计划、进度回写与验证证据规范
+# GitHub Issue #115: TEMPLATE-UPGRADE: 08-09 开发计划、进度回写与验证证据规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/115
 > State: open

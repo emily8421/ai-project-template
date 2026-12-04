@@ -1,4 +1,4 @@
-﻿# GitHub Issue #108: TEMPLATE-UPGRADE: 细化 08 开发计划、任务拆分与进度留痕规范
+# GitHub Issue #108: TEMPLATE-UPGRADE: 细化 08 开发计划、任务拆分与进度留痕规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/108
 > State: open

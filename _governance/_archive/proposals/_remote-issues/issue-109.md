@@ -1,4 +1,4 @@
-﻿# GitHub Issue #109: TEMPLATE-UPGRADE: 细化 09 Verification 文档规范
+# GitHub Issue #109: TEMPLATE-UPGRADE: 细化 09 Verification 文档规范
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/109
 > State: open
