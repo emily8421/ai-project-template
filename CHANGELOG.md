@@ -6,6 +6,20 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.4（2026-12-09）
+
+PATCH 单提案 Batch 1（tplmate issue #661「确认粒度与 Codex CLI 审批摩擦治理」文字批；C1 2026-12-09 第二轮 triage 缺口属实；用户拍板「全按建议」——文字批 / 脚本批拆分，本批为文字批）：
+
+- **`ai/session-rules.md` §3.3 第 1 条**：新增「阶段授权卡（任务级预授权）」子条——任务开始时一次确认阶段序列、动作类别（只读 / 暂存 / 提交 / 推送 / handoff）与汇报点；阶段内同类别动作连续执行、阶段末短汇报；跨类别 / 超范围 / 失败仍按第 2 / 4 条单步确认与失败即停；授权卡不得由 AI 自行推定。
+- **`ai/session-rules.md` §3.3 第 3 条**：限定「一步一汇报」适用范围——只约束高风险动作；低风险只读检查与已授权编辑按第 1 条合并，不得在每次只读后停等「下一步建议」。
+- **`ai/rules-core.md` §4 首条**：补阶段授权边界句——用户显式给出的阶段授权可覆盖同一阶段内的连续执行；跨阶段、跨类别或超出授权范围仍按单步确认。
+- **`template-docs/ai-cli-setup.md` §6 新增「Codex CLI 审批摩擦与命令形态」小节**：对话确认与工具审批分离；窄命令复用限定范围审批；升权命令保持单一形态（禁附加 `;` / 变量 / 管道 / 重定向 / `2>&1`，防审批规则不命中）；PowerShell 调用以脚本头注 usage 为准并提示 Bypass 在部分 AI CLI 权限分类器下被拦、优先 `-NoProfile`（triage 校正②改写）；会话开始一次性预检。
+- **`ai/session-rules.md` §6**：补 handoff 锚点语义——Git 锚点记录核对时的 HEAD，提交后以 Git 当前事实为准，不为刷新锚点反复新增提交。
+- **镜像入库**：`_governance/_proposals/_remote-issues/issue-661.md`。
+- 边界：确认粒度可执行化与文档补强；不削弱 §3.3 第 2 条高风险单步确认与 rules-core §4 失败即停 / 警告分流；不新增门禁与自检断言。patch 5（`check-github-context.ps1` Blocking/Advisory 分组输出、保持 exit 2 语义）留待下一批单独 PR（用户拍板保守备选）。
+
+验证：全量自检 + md-clean 触达面 + `git diff --check`；patch 判据：既有节内文字扩展，无同步清单结构 / 默认行为 / 断言变化，无新能力层级或下游采用面（提案自报 MINOR 校正为 PATCH）。
+
 ## v1.86.3（2026-12-09）
 
 PATCH 单提案 Batch C（tplmate issue #657「Windows/Codex 多行内容写入通道——命令行参数传参复发补强」；C1 2026-12-09 triage 缺口属实；用户拍板采纳可选 `AGENTS.md` 一行指针）：
