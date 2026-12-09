@@ -11,5 +11,6 @@
 - push / 创建或合并 PR / 关闭 issue / 删除分支 / 发布 / 装依赖 / 破坏性命令 → 单步等确认。
 - 低风险只读与已授权范围内编辑可合并小批次，批次末 1–3 行汇报即可，不必每步停下。
 - 新增规则前先问：能否合并或删除既有规则？防跑飞靠更少更硬更自动触发，不靠更多规则。
+- 写多行 / 带引号 / 大段文本前先选写入通道（见 `ai/rules-core.md` §4）。
 
 > Sync notice: This entry file is maintained by the template sync. Derived projects normally should not edit it directly; update `ai/index.md` routing or upstream reusable changes.
