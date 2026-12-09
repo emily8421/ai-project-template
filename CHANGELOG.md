@@ -6,6 +6,20 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.1（2026-12-09）
+
+PATCH 三提案聚合 Batch A（C1 2026-12-09 triage：tplmate issue #651 / #652、LUMEN issue #654；用户拍板「3 PR 聚合 / #652 按 PATCH / #653 视觉清单并入 §8 / #657 采纳 AGENTS.md 指针」）：
+
+- **`ai/global-rules.md` §5 `.ai/` 内部白名单**（#651）：子目录清单补 `token-hotspots-archive/`、`pitfalls-archive/`，与 `ai/session-rules.md` §4.2 / §4.3 归档口径对齐，消除「规则定义了归档目录、白名单不认」的准入审计误报；一处清单补齐，不改目录语义。
+- **`ai/document-lifecycle-rules.md` §11**（#652 条目 1）：生成后自检输出补「禁用词定向检索」——按项目 / 模板禁用词清单对新增文本做一次定向 grep，命中即改写后再交付；清单本身由项目侧维护。
+- **`ai/implementation-lifecycle-rules.md` §4.1 / §5.1**（#652 条目 2-3）：§4.1 开工前技术事实基线补两条提示（工具机制类假设先最小试跑；新增注入点 / 工厂参数检索既有消费方）；§5.1 六问 ④ 扩「每个持久化字段的写入口在哪」。
+- **`template-docs/profiles/web-fullstack-profile.md` §9.3**（#652 条目 4）：补 client 层联合响应形状 / 容器输入类型的静态形态声明提示；落形态 profile 而非 L0 正文，避免通用层膨胀。
+- **`ai/session-rules.md` §6 + `ai/commands/resume.md`**（#654）：续接文件候选 / 建议类表述须附依据锚点，无法给锚点标「未核实」；resume 契约「唯一下一步」须标注核实状态（已核实 / 未核实 · 来自续接记录）。
+- **镜像入库**：`_governance/_proposals/_remote-issues/issue-651.md` / `issue-652.md` / `issue-654.md`（C1 triage 镜像）。
+- 边界：#652 版本按 PATCH（既有节内清单 / 问句扩展，无迁移、无 CI 断言）；#651 仅补白名单一行；#654 仅加写入锚点与读取标注，不改 §1 裁决链；全部为「建议 + 默认」文字补强，不加自检断言或 CI 门禁。
+
+验证：全量自检 + md-clean 触达面 + `git diff --check`；patch 判据：既有节内文字 / 清单补强，无同步清单结构 / 默认行为 / 断言变化（对齐 v1.85.x 同类先例）。
+
 ## v1.86.0（2026-12-03）
 
 MINOR 单提案 Batch 2（tplmate issue #646 后半——需求 / 设计语义评审方法，同日接续 v1.85.3 确认门；拍板：一份 prompt 双节、编号 25 顺延）：

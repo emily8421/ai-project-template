@@ -369,6 +369,8 @@ pitfall observation log 是可选的 AI 协作观察记录，与 §4.1 token-hot
 
 样例见 `template-docs/templates/session-handoff.example.md`。
 
+**候选表述依据约定**：续接文件中的候选 / 建议 / 待评估类表述（状态行「候选后队」、backlog 未完成项、下次优先做等散文区）必须附依据锚点（task 卡 / `docs/08` 行 / issue / PR 链接），无法给锚点时标注「未核实」；与权威源冲突时按 §1 裁决链以 Git / docs 为准并在原位注记销项，不静默删除。
+
 ### 6.1 Latest checkpoint rollup
 
 handoff 的「Latest checkpoint」累加结构（配合 `global-rules §8` 只增不删、原位追加）保证续接记录可追溯，但**只规定了「如何追加」，未规定「何时压缩 / 归档旧 checkpoint」**——只增不减会让续接文件随历史累积线性膨胀，挤占快速续接（§3.1）的上下文读取上限。本小节补 rollup 机制（类比 §4.2 token-hotspot rollup），**用归档而非删除**，不违背「只增不删」，也不引入 CI 门禁（handoff 是 gitignored 本地文件，CI 无法检查）。
