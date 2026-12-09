@@ -1,7 +1,7 @@
 # GitHub Issue #661: TEMPLATE-UPGRADE：确认粒度与 Codex CLI 审批摩擦治理
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/661
-> State: OPEN
+> State: CLOSED（2026-12-09 关闭附锚点：Batch 1 PR #662 squash `260d48b`（v1.86.4 文字批）+ Batch 2 PR #663 squash `e78cb6b`（v1.86.5 脚本批）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:tplmate
 > Author: emily8421
 > Created: 2026-12-09T07:42:37Z
