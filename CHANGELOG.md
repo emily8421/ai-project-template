@@ -6,6 +6,15 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.5（2026-12-09）
+
+PATCH 单提案 Batch 2（tplmate issue #661「确认粒度与 Codex CLI 审批摩擦治理」脚本批收尾；用户拍板保守备选④——分组输出、不改退出语义）：
+
+- **`scripts/check-github-context.ps1`**：预检告警拆分 Blocking（仓库身份不符 / gh 缺失 / gh auth 失败 / repo view 失败 / JSON 解析失败）与 Advisory（脏工作区）两组，分组打印（`BLOCK` / `WARN` 前缀 + 分组计数标题），已知未纳入本批的改动不再掩盖认证或身份问题；退出语义不变——任一 Blocking 或 Advisory 仍以退出码 2 结束，全净仍为 0。只读脚本，不新增参数。
+- 边界：纯输出分组展示，零行为语义变化（不采纳提案原「脏工作区默认放行 + `-RequireClean`」方案，为用户拍板保守备选）；镜像 issue-661.md 留收件箱补 CLOSED 注记，归档索引随归档批同批登记。
+
+验证：两场景实测（正确身份 + 脏工作区 → 仅 Advisory 组 exit 2 / 错误 `-ExpectedOwner` → Blocking + Advisory 双组 exit 2；gh 缺失 / 认证失败路径同族列表改挂，代码走查覆盖标注 not-executed）+ 全量自检 + md-clean + `git diff --check`；patch 判据：兼容性脚本输出增强，无默认行为 / 断言 / 同步清单变化。
+
 ## v1.86.4（2026-12-09）
 
 PATCH 单提案 Batch 1（tplmate issue #661「确认粒度与 Codex CLI 审批摩擦治理」文字批；C1 2026-12-09 第二轮 triage 缺口属实；用户拍板「全按建议」——文字批 / 脚本批拆分，本批为文字批）：

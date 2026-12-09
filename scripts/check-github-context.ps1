@@ -106,31 +106,32 @@ Write-Host ""
 Write-Host "==> Git status"
 Write-Host $status
 
-$warnings = New-Object System.Collections.Generic.List[string]
+$blockers = New-Object System.Collections.Generic.List[string]
+$advisories = New-Object System.Collections.Generic.List[string]
 
 if ($ExpectedOwner -and $remoteSlug -and ($remoteSlug.Owner -ne $ExpectedOwner)) {
-  $warnings.Add("Expected owner '$ExpectedOwner' but origin owner is '$($remoteSlug.Owner)'.")
+  $blockers.Add("Expected owner '$ExpectedOwner' but origin owner is '$($remoteSlug.Owner)'.")
 }
 
 if ($ExpectedRepo -and $remoteSlug -and ($remoteSlug.Repo -ne $ExpectedRepo)) {
-  $warnings.Add("Expected repo '$ExpectedRepo' but origin repo is '$($remoteSlug.Repo)'.")
+  $blockers.Add("Expected repo '$ExpectedRepo' but origin repo is '$($remoteSlug.Repo)'.")
 }
 
 if (-not [string]::IsNullOrWhiteSpace($status) -and ($status -match '(?m)^\?\?|^ [MDARC]|^[MDARC] ')) {
-  $warnings.Add("Working tree has uncommitted changes. Do not push / merge until you confirm these changes are intended.")
+  $advisories.Add("Working tree has uncommitted changes. Do not push / merge until you confirm these changes are intended.")
 }
 
 Write-Host ""
 Write-Host "==> GitHub CLI"
 if (-not (Test-CommandExists "gh")) {
-  $warnings.Add("gh is not installed or not on PATH. PR / merge commands will fail until gh is installed and authenticated.")
+  $blockers.Add("gh is not installed or not on PATH. PR / merge commands will fail until gh is installed and authenticated.")
   Write-Host "gh: (not installed)"
 } else {
   Write-Host "Running: gh auth status"
   $auth = Invoke-TextCommand "gh" @("auth", "status")
   Write-Host $auth.Text
   if ($auth.ExitCode -ne 0) {
-    $warnings.Add("gh auth status failed. Run gh auth login or refresh GitHub CLI credentials before remote operations.")
+    $blockers.Add("gh auth status failed. Run gh auth login or refresh GitHub CLI credentials before remote operations.")
   }
 
   $repoView = Invoke-TextCommand "gh" @("repo", "view", "--json", "nameWithOwner,url,viewerPermission")
@@ -143,10 +144,10 @@ if (-not (Test-CommandExists "gh")) {
       Write-Item "url" $repoInfo.url
       Write-Item "viewer permission" $repoInfo.viewerPermission
     } catch {
-      $warnings.Add("Could not parse gh repo view JSON output.")
+      $blockers.Add("Could not parse gh repo view JSON output.")
     }
   } else {
-    $warnings.Add("gh repo view failed. Active gh account may lack access to this repository, or authentication may be missing / expired.")
+    $blockers.Add("gh repo view failed. Active gh account may lack access to this repository, or authentication may be missing / expired.")
     if ($repoView.Text) {
       Write-Host ""
       Write-Host "gh repo view output:"
@@ -156,10 +157,18 @@ if (-not (Test-CommandExists "gh")) {
 }
 
 Write-Host ""
-if ($warnings.Count -gt 0) {
-  Write-Host "==> Warnings"
-  foreach ($warning in $warnings) {
-    Write-Host ("WARN  " + $warning)
+if ($blockers.Count -gt 0 -or $advisories.Count -gt 0) {
+  if ($blockers.Count -gt 0) {
+    Write-Host ("==> Blocking (" + $blockers.Count + ")")
+    foreach ($blocker in $blockers) {
+      Write-Host ("BLOCK  " + $blocker)
+    }
+  }
+  if ($advisories.Count -gt 0) {
+    Write-Host ("==> Advisory (" + $advisories.Count + ")")
+    foreach ($advisory in $advisories) {
+      Write-Host ("WARN   " + $advisory)
+    }
   }
   Write-Host ""
   Write-Host "Preflight finished with warnings. Review before push / PR / merge."
