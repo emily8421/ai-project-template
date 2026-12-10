@@ -24,7 +24,7 @@
 
 ### 第 0 步：输入确认
 
-向用户确认两个输入：目标仓名（registry `Project` 列，含 Aliases 对照）与目标版本（应等于该仓 `TEMPLATE-BASE.md` 的 `Current synced template version`）。缺一或对不上先停下问，不猜。
+输入发现先只读、后确认：目标仓名（registry `Project` 列，含 Aliases 对照）与目标版本（应等于该仓 `TEMPLATE-BASE.md` 的 `Current synced template version`）优先由 AI 只读定位，查得后向用户呈报结果与来源，一次确认；查不到、对不上或有歧义时才停下问。不得在未定位时猜测项目归属或版本。
 
 ### 第 1 步：只读判据实查（全部满足才进入第 2 步）
 
