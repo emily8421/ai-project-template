@@ -1,7 +1,7 @@
 # TEMPLATE-UPGRADE：registry 回写输入确认改为「先查后呈报」（prompt 19 第 0 步微调）
 
 > 来源：模板维护者（依据 `_governance/ai-records/mechanism-audits/2026-12-10-codex-cli-confirmation-friction.md` 现象 1 立案）
-> 状态：候选
+> 状态：已落地归档（2026-12-10 随 v1.86.8 / PR #675 squash `e5cb5b4` 实施；措辞按提案 §2 示意文本拍板）
 > 目标版本：待确认
 > Release impact：patch（AI 建议，待维护者确认）
 > Release strategy：单独发布

@@ -1,7 +1,7 @@
 # TEMPLATE-UPGRADE：预检 advisory 退出码语义与未跟踪路径分类（#661 §3.4 残余重开）
 
 > 来源：模板维护者（依据 `_governance/ai-records/mechanism-audits/2026-12-10-codex-cli-confirmation-friction.md` 现象 5 / 原因 4 立案）
-> 状态：候选
+> 状态：已落地归档（2026-12-10 随 v1.86.9 / PR #676 squash `c7b2c65` 实施；PATCH 终判；实施裁定：fetch 级相交判定留调用方，脚本仅本地 ref best-effort 如实标注）
 > 目标版本：待确认
 > Release impact：patch（AI 建议，待维护者确认；若维护者认定「默认退出行为变化」需 MINOR，以维护者终判为准）
 > Release strategy：单独发布
