@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.9（2026-12-10）
+
+PATCH 单提案（`TEMPLATE-UPGRADE-preflight-advisory-exit-semantics`——#661 §3.4 残余重开：advisory 退出码语义 + 未跟踪路径分类 + 隔离 worktree 识别；依据 2026-12-10 Codex CLI 确认摩擦复盘机制审计报告原因 4——已知可解释的未跟踪路径与真实风险同权重 exit 2 硬阻断，12-10 实例仅仓内 worktree + 本地备份即阻断 `git pull --ff-only`；用户拍板「按建议全过」——PATCH 终判 / 三场景验证 / 不改阻断项语义）：
+
+- **`scripts/check-github-context.ps1`**：①退出语义分级——blockers（身份不符 / gh 缺失 / 认证失败 / repo view 失败）→ exit 2 不变；advisories-only（脏工作区类）→ 默认 **exit 0** 保留 WARN 输出，逐项人工裁决不豁免；②工作区状态分类输出——跟踪文件变更（计数）/ 未忽略未跟踪路径（列表，≤8 条）/ 仓内已登记隔离 worktree（`git worktree list --porcelain` 实查识别，路径归一化仓内相对前缀匹配）三类分开告警；③新增 `-RequireClean` 开关——调用方显式要求干净工作区时脏区升级为阻断；④可选相交核对——未跟踪路径与本地 origin 默认分支 diff 求交，**无 fetch，本地 ref 过期 / 缺失 / 等于 HEAD 时如实标 not-checked，不虚标**；⑤头注 usage 改文档规定的无 bypass 形式（`powershell -NoProfile -File`），Exit semantics 说明入头注。
+- **`git-guide.md` §1.1 / `template-docs/profiles/remote-ci-sop-profile.md` §3**：退出码分级表述随批更新（阻断 → exit 2 先停；advisory → exit 0 WARN 逐项裁决，不得静默忽略或虚标通过）。
+- 边界：只报不修职责不变；阻断项语义不变；分类识别以 `git worktree list` 实查为准，不读 gitignored 续接文件；脚本行为增强免 MECH/TOOL 登记（#661 先例同判）。
+
+验证：四场景实测——①advisory-only（tracked + 一般 untracked）→ WARN + exit 0；②身份异常（`-ExpectedOwner` 错值）→ BLOCK + exit 2；③仓内临时 worktree → 分类为「已登记隔离 worktree」WARN + exit 0（测试后即删）；④`-RequireClean` 脏区 → exit 2。首测两次当场抓获并修复 2 个实现缺陷（worktree 绝对 / 相对路径不匹配致分类失效；`Select-Object -First 5 -join` 参数绑定错误），管道 tail 掩蔽 exit code 假象当场识别（#661 同款坑复发未误判）、去管道复测真值。patch 判据：兼容性脚本参数增强 + 行为澄清，阻断语义与清单结构不变（实施范围裁定：fetch 级相交判定留调用方，脚本仅本地 ref best-effort 并如实标注）。
+
 ## v1.86.8（2026-12-10）
 
 PATCH 单提案（`TEMPLATE-UPGRADE-registry-writeback-locate-before-ask`——prompt 19 第 0 步输入发现改「先查后呈报」；依据 2026-12-10 Codex CLI 确认摩擦复盘机制审计报告现象 1：目标版本可只读定位（该仓 `TEMPLATE-BASE.md` / registry Aliases）时仍强制先问，产生可避免问答往返，且与 `ai/rules-core.md` §4「先定位后读取」通用纪律构成规则源冲突；2026-12-10 LUMEN 回写补登实战验证零输入问答往返；用户拍板「按建议全过」——措辞按提案 §2 示意文本）：
