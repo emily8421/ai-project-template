@@ -1,7 +1,7 @@
 # GitHub Issue #669: 收口清单补「生产构建输入变更 → 部署构建冒烟核对」钩子
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/669
-> State: OPEN
+> State: CLOSED（2026-12-10 关闭附锚点：PR #674 squash `f26533a`（v1.86.7——收口清单 §2 +1 行 + implementation-lifecycle-rules §7.1 +1 行）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-10T05:25:53Z

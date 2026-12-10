@@ -1,7 +1,7 @@
 # TEMPLATE-UPGRADE：`.gitignore` 补 `.ai/registry-worktrees/` 忽略线（源头减量）
 
 > 来源：模板维护者（依据 `_governance/ai-records/mechanism-audits/2026-12-10-codex-cli-confirmation-friction.md` 现象 5 立案）
-> 状态：候选
+> 状态：延后候选池（2026-12-10 triage 拍板延后——动机场景随当日仓内 worktree 清理消失，且 v1.86.9 advisory 退出语义落地后剩余收益仅为外观降噪；下次实际创建仓内 worktree 时复评顺手落地或弃案）
 > 目标版本：待确认
 > Release impact：none（AI 建议，待维护者确认——`.gitignore` 不在下行同步清单，不入版本递增）
 > Release strategy：单独发布（微 PR，#642 先例同款）
