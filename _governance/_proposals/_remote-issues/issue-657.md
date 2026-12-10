@@ -1,7 +1,7 @@
 # GitHub Issue #657: TEMPLATE-UPGRADE：Windows/Codex 多行内容写入通道——命令行参数传参复发补强
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/657
-> State: OPEN
+> State: CLOSED（2026-12-09 关闭附锚点：PR #660 squash `bb8c3e6`（v1.86.3，Batch C）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:tplmate
 > Author: emily8421
 > Created: 2026-12-09T04:50:13Z

@@ -1,7 +1,7 @@
 # GitHub Issue #652: TEMPLATE-UPGRADE：生成侧定向自检与声明面补强（五条合并，含派生 pitfall 实测）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/652
-> State: OPEN
+> State: CLOSED（2026-12-09 关闭附锚点：PR #658 squash `f9bff16`（v1.86.1，Batch A 与 #651/#654 同批）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:tplmate
 > Author: emily8421
 > Created: 2026-12-07T13:41:35Z
