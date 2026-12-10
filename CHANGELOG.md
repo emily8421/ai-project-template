@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.6（2026-12-10）
+
+PATCH 单提案（tplmate issue #665「launcher registry 回写会话入口——对账漂移的独立补登点单词」；C1 2026-12-10 triage 缺口属实——轮内回写有 prompt 12 步骤 6 + A13 门禁、漂移发现有一账工具，轮外补登确无固定入口；用户拍板「全部按建议」——PATCH 定级 / 编号 19 / web-ui 先例句式固化 / #651~#657 归档欠账随归档批补齐；triage 校正 2 随关闭评论请提案方确认）：
+
+- **新增 `ai/prompts/maintainers/19-registry-writeback.md`**：同步轮外单仓 registry 补登 SOP——输入仓名与目标版本 → 四项只读判据实查（同步 PR MERGED + mergeCommit 吻合 + 该仓 TEMPLATE-BASE 版本一致 + registry Path status=verified；任一不满足一律停止）→ 回写登记行 `Inherited` / `Last sync` / `Notes` + 头部「更新：」注记（固化 web-ui-knowledge-base 2026-12-09 回写先例句式，不自创格式）→ 维护分支 + PR 提交（registry 在 `_governance/` 不下行，无版本递增）→ 复跑 `check-registry-drift` 验证该仓转 MATCH。与 prompt 12（轮内即时回写）和 drift 脚本（只报不修）互补，不接管轮内回写、不改脚本职责边界。
+- **`scripts/launcher-menu.json`**：items 末尾追加 1 条 session 条目 `registry-writeback`（scope=maintainer，source 指向 prompt 19；单行 `{}` / 字段序不变；不改既有条目与清单结构，「点选 ≠ 授权」红线不变）。
+- **`template-sync.json`**：`files_all` +1（新 prompt 随下行同步到派生项目，167 → 168）。
+- **镜像入库**：`_governance/_proposals/_remote-issues/issue-665.md`。
+- 边界：可选择的维护者处置入口，不自动化、不加自检断言、不改默认行为 / 同步机制 / A13 门禁；台账权威关系不变（point-in-time 快照，live 以各仓 TEMPLATE-BASE 为准）。归档批随合并后执行：#665 关闭附锚点 + 镜像 CLOSED 注记 + 索引表登记，并补 #651~#657 五份镜像的 CLOSED 注记与索引登记欠账（12-09 Batch A/B/C 归档批遗留，锚点 PR #658/#659/#660）。
+
+验证：全量自检 `check-template.sh --summary`（menu target / source 存在性 advisory 全绿 + files_all 断言计数 +1 预期）+ 菜单解析自查（JSON 可解析、单行 `{}`、字段序、双启动器 `--list` 冒烟 scope 过滤正确）+ md-clean 触达面 + `git diff --check`；patch 判据：launcher-menu v1.79.5 同族先例（既有清单新增可选条目 + 新 prompt 侧文件），无新能力层级 / 必做流程 / 下游采用面变化（提案自报 MINOR，triage 与维护者拍板校正为 PATCH——README「用户入口场景」minor 字面与 v1.86.0 新 prompt 先例构成反向对照，先例分裂已如实留痕 triage 报告）。
+
 ## v1.86.5（2026-12-09）
 
 PATCH 单提案 Batch 2（tplmate issue #661「确认粒度与 Codex CLI 审批摩擦治理」脚本批收尾；用户拍板保守备选④——分组输出、不改退出语义）：
