@@ -1,7 +1,7 @@
 # GitHub Issue #665: TEMPLATE-UPGRADE：launcher registry 回写会话入口——对账漂移的独立补登点单词
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/665
-> State: OPEN
+> State: CLOSED（2026-12-10 关闭附锚点：PR #666 squash `08cd782`（v1.86.6）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:tplmate
 > Author: emily8421
 > Created: 2026-12-10T01:36:26Z

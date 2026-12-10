@@ -1,7 +1,7 @@
 # GitHub Issue #653: TEMPLATE-UPGRADE：伴生工具仓 / 轻量交付仓的裁剪声明与 UI 适用边界
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/653
-> State: OPEN
+> State: CLOSED（2026-12-09 关闭附锚点：PR #659 squash `237661b`（v1.86.2，Batch B）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-07T13:52:50Z

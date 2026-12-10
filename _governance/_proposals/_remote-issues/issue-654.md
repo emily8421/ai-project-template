@@ -1,7 +1,7 @@
 # GitHub Issue #654: TEMPLATE-UPGRADE：续接记录候选表述依据标注 + resume 唯一下一步核实状态——防候选漂移跨会话复读
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/654
-> State: OPEN
+> State: CLOSED（2026-12-09 关闭附锚点：PR #658 squash `f9bff16`（v1.86.1，Batch A 与 #651/#652 同批）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-07T13:52:53Z
