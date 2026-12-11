@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.10（2026-12-11）
+
+PATCH 双提案合批（`TEMPLATE-UPGRADE-fixture-verification-discipline` + `TEMPLATE-UPGRADE-staging-enumeration-step`——pitfall 观察转立案：前者源自 2026-12-10 预检脚本实施批两缺陷「代码审阅未拦、临时 fixture 实测当场全拦」；后者源自 2026-12-11 hotspot 第二十批入库时枚举差额核对拦截 staging 草稿覆盖缺口（自述 6 份实为 9 份，漏网 3 份）；用户拍板两案均立案 / 同主题聚合合并实施 / PATCH）：
+
+- **`ai/implementation-lifecycle-rules.md` §6 +1 段**：「命令输出拼接类实现的最小 fixture 实测」——涉及 shell / PowerShell / git 命令输出拼接、路径形态（绝对 / 相对、斜杠方向）、引号转义或脚本参数绑定的实现类改动，提交前必须以最小临时 fixture 实测通过；代码审阅与静态检查不可替代实测。力度为提交前流程纪律，不引入 check-template 断言。
+- **`ai/session-rules.md` §4.2 / §4.3 staging 口径各前插「第 0 步（枚举对照，防覆盖缺口）」**：从汇总账本 §0「下一次 rollup 起点」起对本地记录目录 + 归档目录做全目录枚举，列出全部「汇总状态：未汇总」单条后再起草稿；禁止只按会话记忆归并当批新记录、凭记忆写「未覆盖记录：无」类覆盖声明；差异单条按原文并入本稿提炼或如实标注漏网原因。
+- 边界：纯文字纪律增补，两文件均在同步清单内；免 MECH/TOOL 登记（#661 先例同判）；不引入 CI 断言（§4.2 必填字段先例 / §6 力度口径）。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检 + CI template-check；patch 判据：既有节内文字增补，无新能力层级 / 下游采用面 / 迁移（PATCH 豁免 e2e 回归）。
+
 ## v1.86.9（2026-12-10）
 
 PATCH 单提案（`TEMPLATE-UPGRADE-preflight-advisory-exit-semantics`——#661 §3.4 残余重开：advisory 退出码语义 + 未跟踪路径分类 + 隔离 worktree 识别；依据 2026-12-10 Codex CLI 确认摩擦复盘机制审计报告原因 4——已知可解释的未跟踪路径与真实风险同权重 exit 2 硬阻断，12-10 实例仅仓内 worktree + 本地备份即阻断 `git pull --ff-only`；用户拍板「按建议全过」——PATCH 终判 / 三场景验证 / 不改阻断项语义）：
