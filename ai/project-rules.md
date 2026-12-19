@@ -93,6 +93,15 @@
 - 锁定原因：（为什么必须锁这个版本，如“米家插件运行时要求 Node 16.x”）
 - 豁免理由：仅当不启用或暂不补声明时填写，并说明风险、影响范围和补做时点
 
+## 2.6 族群收集层仓声明（如适用）
+
+> 字段规范见 `ai/doc-standards/project-rules.md` §4 §2.6（UI 知识两仓分工的下行引用声明，见 `template-docs/ui-knowledge/README.md` §9.1；可选字段，未建仓写「无」）。
+
+- 收集层仓名（owner/repo）：无
+- 收录范围：无
+- 消费入口：无
+- 使用纪律：无
+
 ## 3. 项目形态与文档裁剪
 
 > 本节用于初始化阶段，决定 docs/06、07 是否保留，以及 `project/` 内 frontend/backend/tests/docker

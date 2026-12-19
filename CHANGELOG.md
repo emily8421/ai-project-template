@@ -6,6 +6,20 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.86.13（2026-12-19）
+
+PATCH 单回流提案（web-ui-knowledge-base 回流 issue #698「TEMPLATE-UPGRADE: UI 知识两仓分工补下行引用方向（收集层仓进入参考分析 scope）」；C1 2026-12-19 triage 引用核实属实——ui-knowledge README §9.1 已有向上回流三件事而下行引用方向缺失，未声明收集层仓的项目行为零变化；用户拍板「Batch 2 并入同版」——7 文件内容级修改，零新增文件）：
+
+- **`template-docs/ui-knowledge/README.md` §9.1**：「项目回流三件事」后追加下行引用段——项目声明族群收集层仓（`ai/project-rules.md` §2.6）后，参考分析 scope 读取范围除核心层外含该收集层仓，引用纪律复用既有证据体系（引用记录 ID 与证据等级、D 级只作发散等）；收集层仓仍不在模板同步范围。
+- **`ai/document-lifecycle-rules.md` §5.2.1 知识来源指针**：scope 读取括注追加「项目声明了族群收集层仓并在 `ai/project-rules.md` §2.6 声明时，scope 读取含该收集层仓」。
+- **`ai/doc-standards/ui-prototype-strategy.md` §5 默认基线表**：表后加注——有收集层仓时基线先以该仓命中记录（含证据等级与适用边界）为依据，行业常用基线仅在其无命中或未建仓 / 未声明时使用（基线表管「无参考时给什么」，本注管「有收集层仓时先查什么」，前置分支关系）。
+- **`ai/doc-standards/frontend-interaction.md` §5 审计 checklist +1 行**：「项目声明了族群收集层仓时，参考分析是否已将其纳入 scope 读取并引用命中记录 ID（未建仓 / 未声明则本项不适用）」。
+- **`ai/doc-standards/project-rules.md` §4 新增 §2.6 族群收集层仓声明（如适用）**：可选声明字段（仓名 owner/repo / 收录范围 / 消费入口 / 使用纪律），不进初始化必填检查清单；种子实例 `ai/project-rules.md` 同步补 §2.6 骨架（字段规范与种子一致性，§2.3 先例）。
+- **Batch 2（执行层传导，并入同版）**：`ai/commands/ui-prototype-exploration.md`（必读清单 + 执行流程 2）与 `ai/prompts/docs/22-ui-prototype-exploration.md`（必读清单 + 执行要求 2）的 scope 读取语句追加「项目声明族群收集层仓时含该收集层仓」。
+- 边界：7 文件均为同步清单内既有文件的内容级修改，`template-sync.json` 不动（零新增文件条目）；无脚本、无 CI、无自检断言变更；可选声明字段向后兼容；免 MECH/TOOL 登记（无新机制无新脚本，#661 先例同判）。triage 校正随本 PR 落地：提案措辞「行业惯例基线」按现行文本对齐为「行业常用基线」。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检 + CI template-check；patch 判据：既有同步文件内容级修改 + 可选声明字段，无新能力层级 / 下游采用面 / 迁移（PATCH 豁免 e2e 回归）。
+
 ## v1.86.12（2026-12-15）
 
 PATCH 单回流提案（LUMEN_demo_T2.1 回流 issue #691「评估维度补『新功能 × 既有全局行为』交互矩阵检查项」；C1 2026-12-15 triage 引用核实属实——与 §5.1 六问互补不重复（六问管「模块能否开工」，本项管「评估维度枚举完整性」），`ai/` 全域检索确认无同款检查项；实例：文档多标签改造把旧单选清空语义机械映射为新状态域语义，切换空间清空用户工作集且持久化被覆盖写掉，需独立批次修复；用户拍板「都按建议办」——落点 `ai/doc-standards/frontend-interaction.md`）：
