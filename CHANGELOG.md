@@ -6,6 +6,18 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.87.0（2026-12-19）
+
+MINOR 单回流提案（LUMEN-DEMO 回流 issue #699「性能 NFR 分层基线与三钩子（降级退场条件量化 / 数据规模假设声明 / 部署延迟实测）」；C1 2026-12-19 triage 引用核实属实——判据矩阵 D5 与红线 5 引用精确吻合、§7.1 表确无批量导入行；用户拍板「MINOR 单版聚合：基线文件 + 三钩子一体落地」——新增同步清单文件构成新的下游采用面，同 PR 落地防「文件先落、钩子悬空」中间态）：
+
+- **新增 `template-docs/templates/performance-nfr-baselines.md`**（进 `template-sync.json` files_all）：按项目档位递进的性能需求基线建议——Demo（L0）不设量化 SLO，但降级 / 临时路径必须登记量化「退场触发条件」（细化判据红线 5 为可判定阈值）+ 验收留档一次主链路延迟基线数字；MVP（L1）核心交互 P95 目标（服务端 < 1s / 端到端 < 2s，项目可调）+ 数据规模假设声明 + 该规模验收实测 + 批量导入验收加延迟复测；产品（L3）与判据矩阵 D5 一致不新增。不另立验证门、不引入机器检查。
+- **钩子 1（需求评审 / 生成，执行层）**：`ai/prompts/docs/01-review-inputs.md` §3 愿景缺口矩阵加「性能 / 容量基线档位」维度；`ai/prompts/docs/00-generate-or-complete-docs.md` 需求层加「性能需求缺省检查」（未提及按分层基线给档位建议请用户确认目标档位；降级 / 临时路径登记附量化退场条件）。
+- **钩子 2（批量导入验收）**：`ai/implementation-lifecycle-rules.md` §7.1 回写职责表新增「批量导入 / 数据迁移类任务」行——验收单加「导入后核心查询延迟复测」（与「生产构建输入变更」行同型，来源注记同款）。
+- **钩子 3（收口速查）**：`template-docs/templates/release-closing-checklist-template.md` §2 按需件表新增同名行（§7.1 为权威源，速查卡只消定位成本）。
+- 边界：判据矩阵 L0-L3 各档判据与验证门数量不变（明确「不另立验证门」）；基线为「引用与留档」性质，力度 = 建议 + 默认，不引入 check-template 断言或 CI 门禁；存量派生项目同步后仅在评审 / 生成 / 导入 / 部署四个既有动作上各多一行核对，无强制迁移。triage 校正随本 PR 落地：提案所引文件名 `release-closing-checklist.template.md` 对齐实际命名 `release-closing-checklist-template.md`；钩子 1 落点经拍板由提案所写「`ai/prompts/review/` 评审 checklist」重拟至输入评审与文档生成执行层（review/ 目录无需求评审专属文件）。MECH/TOOL 登记：免（无新治理机制 / 无新脚本工具，基线文件是参考性资产非机制，#661 先例同判）。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检 + L3 e2e 回归（`bash scripts/e2e-sync-check.sh` + 人工项 R4-R6 + e2e 报告落盘）+ CI template-check；minor 判据：新增同步清单文件（新下游采用面）+ 需求阶段新增确认动作（推荐工作流变化）。
+
 ## v1.86.13（2026-12-19）
 
 PATCH 单回流提案（web-ui-knowledge-base 回流 issue #698「TEMPLATE-UPGRADE: UI 知识两仓分工补下行引用方向（收集层仓进入参考分析 scope）」；C1 2026-12-19 triage 引用核实属实——ui-knowledge README §9.1 已有向上回流三件事而下行引用方向缺失，未声明收集层仓的项目行为零变化；用户拍板「Batch 2 并入同版」——7 文件内容级修改，零新增文件）：
