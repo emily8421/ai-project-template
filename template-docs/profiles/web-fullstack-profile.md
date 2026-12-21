@@ -194,6 +194,7 @@ UI Brief / UI Exploration / frontend experience brief / frontend-interaction / U
 - **版本锁定**：组件库及其补丁包锁定版本，不随 `latest` / 浮动 tag；升级为独立决策。
 - **承载声明**：写明主题接入点（token 单源 → 组件库主题种子映射）与自绘 / 组件库边界划分（哪些界面用组件库、哪些自绘）；主题值不与 §4 `styles/` token 单源双写，样式文件职责以 §5.1 为准。
 - **承载方式默认判据**：拿不准某类界面交给组件库还是自绘时，按三层结构取默认——**视觉自己写（token 归 token），行为优先买现成（headless / unstyled 库），深水区用专项库**。普通静态组件与简单交互（按钮 / 卡片 / 列表 / tab / 徽标）自绘（token 一致性可控）；浮层 / 下拉 / modal / 外点与 Esc 关闭 / 焦点陷阱 / 键盘导航等「看不见的行为」默认引 headless 库不手写（手写最易漏边界且无障碍难验证）；富文本编辑 / 虚拟化长列表 / 拖拽排序 / 日期选择等深水区用专项库；整包组件库与 token 单源双写冲突，默认排除、采用须论证。判断口诀：画得出来的自己写，看不见的行为买现成；豁免须给理由（语义特殊 / 已收敛范式 / 无标准库对应）并随承载声明一并登记。无头库选型参考维度：生态与 AI 语料规模（直接对应 AI 生成质量）、unstyled 与 token 体系零冲突、组件 vs hooks 形态替换成本、配套标准件同系可得。
+- **受控弹层可访问性核对**：headless 库的焦点归还 / `aria-modal` / 外点与 Esc 关闭三类行为，在受控用法（自管 open 状态、不用库 Trigger、portal 组合）下可能失效或与库声明不符——采用受控弹层时逐项实证（打开焦点落弹层内 / 关闭焦点归还触发元 / `aria-modal` 在场），并配一条浏览器探针断言钉住（假信号判读见 `template-docs/templates/cdp-probe-pitfalls.md`）；「由库内置」类迁移注记写入代码注释或文档前先实证（一次 dist grep 或对照官方文档）。开发态 StrictMode 双调可能使焦点行为 dev / prod 不一致，实证以 prod 构建为准。
 - 选型结论的知识沉淀载体（`REC-*` 配方）见 `template-docs/ui-knowledge/README.md` §4.3。
 
 > 与 §9 一致，本节为治理提醒（advisory），非硬性 Gate，不引入自检断言；派生项目可在 `ai/project-rules.md §5` / `docs/05-tech-spec.md` 覆盖或写明豁免。

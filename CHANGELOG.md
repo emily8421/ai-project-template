@@ -6,6 +6,15 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.87.2（2026-12-21）
+
+PATCH 单回流提案（LUMEN-DEMO 回流 issue #704「TEMPLATE-UPGRADE：web-fullstack-profile 补「受控弹层可访问性核对」advisory（aria-modal 与焦点归还的受控用法实证）」；C1 2026-12-21 triage 引用核实属实——`web-fullstack-profile.md` 全文无 aria-modal / 受控弹层 / 焦点归还内容，§10「承载方式默认判据」bullet 在案为插入锚点；用户拍板「两回流案拆 2 PR 分开发」，随 #706（v1.87.1）合并后串行落地）：
+
+- **`template-docs/profiles/web-fullstack-profile.md` §10 +1 advisory bullet**（「承载方式默认判据」bullet 之后）：受控弹层可访问性核对——headless 库的焦点归还 / `aria-modal` / 外点与 Esc 关闭三类行为在受控用法（自管 open 状态、不用库 Trigger、portal 组合）下可能失效或与库声明不符，采用受控弹层时逐项实证（打开焦点落弹层内 / 关闭焦点归还触发元 / `aria-modal` 在场）并配浏览器探针断言钉住（假信号判读互链 `cdp-probe-pitfalls.md`）；「由库内置」类迁移注记写入注释 / 文档前先实证（一次 dist grep 或对照官方文档）；StrictMode 双调使焦点行为 dev / prod 不一致，实证以 prod 构建为准。
+- 边界：单文件单 bullet 内容级增补，无脚本、无 CI、无自检断言变更；与 §10 既有「承载方式默认判据」互补不重复（判据管选型「看不见的行为买现成」，本条管选型后的行为实证核对）；与 `cdp-probe-pitfalls.md` 对象不同（探针运行后假信号判读 vs 应用代码 a11y 缺陷预防，互链不重叠）；免 MECH/TOOL 登记（无新机制无新脚本）。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检 + CI template-check；patch 判据：既有同步文件内容级增补，无新能力层级 / 下游采用面 / 迁移（PATCH 豁免 e2e 回归）。
+
 ## v1.87.1（2026-12-21）
 
 PATCH 单回流提案（LUMEN-DEMO 回流 issue #705「TEMPLATE-UPGRADE：ai-cli-setup 症状速查表补「会话内常驻 dev 栈的分离启动纪律」（后台化 × 会话生命周期 × env 不透传）」；C1 2026-12-21 triage 引用核实属实——`ai-cli-setup.md` 全文无 EPIPE / 分离启动 / env 继承 / 受控后台内容，§6「常见症状速查」表在案且三列结构与拟改行吻合；用户拍板「两回流案拆 2 PR 分开发，本 PR 为其一」）：
