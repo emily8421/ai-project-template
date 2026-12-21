@@ -33,6 +33,10 @@ NEXT-STEPS.md
 .ai/pitfalls-archive/
 .ai/session-handoff-archive/
 .ai/e2e-reports/
+.ai/registry-worktrees/
+.ai/*.bak-*
+.claude/settings.local.json
+.claude/*.bak-*
 .tmp/
 
 # 构建产物
