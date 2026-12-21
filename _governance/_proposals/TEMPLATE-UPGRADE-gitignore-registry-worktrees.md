@@ -1,8 +1,8 @@
 # TEMPLATE-UPGRADE：`.gitignore` 补 `.ai/registry-worktrees/` 忽略线（源头减量）
 
 > 来源：模板维护者（依据 `_governance/ai-records/mechanism-audits/2026-12-10-codex-cli-confirmation-friction.md` 现象 5 立案）
-> 状态：延后候选池（2026-12-10 triage 拍板延后——动机场景随当日仓内 worktree 清理消失，且 v1.86.9 advisory 退出语义落地后剩余收益仅为外观降噪；下次实际创建仓内 worktree 时复评顺手落地或弃案）
-> 目标版本：待确认
+> 状态：处理中（2026-12-21 triage 复评拍板捞回并扩范围落地，随 chore PR 实施——原延后理由「收益仅为外观降噪」被同族噪音现役事实推翻，详见处理记录）
+> 目标版本：none（.gitignore 不下行、不入版本递增）
 > Release impact：none（AI 建议，待维护者确认——`.gitignore` 不在下行同步清单，不入版本递增）
 > Release strategy：单独发布（微 PR，#642 先例同款）
 
@@ -18,20 +18,26 @@
 ## 1.1 与既有规则的关系（去重）
 
 - **#642 gitignore 补线微 PR**（已合并）：同机制先例（补 `.ai/token-hotspots-archive/` 忽略线）。**互补不重复**——本提案是另一条路径，动作与验证方式同款。
-- **预检 advisory 退出码语义提案**（`TEMPLATE-UPGRADE-preflight-advisory-exit-semantics.md`，候选）：**互补不重复**——该提案管脚本如何分级呈现与退出，本提案管减少告警来源；两者独立成立，本提案落地后脚本分类输出仍对其他未跟踪路径有效。
+- **预检 advisory 退出码语义提案**（`TEMPLATE-UPGRADE-preflight-advisory-exit-semantics.md`，已落地 v1.86.9）：**互补不重复**——该提案管脚本如何分级呈现与退出，本提案管减少告警来源；两者独立成立，本提案落地后脚本分类输出仍对其他未跟踪路径有效。
+- **global-rules §5「.ai/ 内部白名单」**（`ai/global-rules.md`，已启用）：管「别往 `.ai/` 根堆文件」（运行日志进 `e2e-reports/` 或 `.tmp/`）。**指向**——纪律是源头规范，本提案是已产生噪音的兜底忽略；两者不互替（存量日志清理仍按纪律执行）。
 - **Codex CLI 确认与中断摩擦复盘**（`_governance/ai-records/mechanism-audits/2026-12-10-codex-cli-confirmation-friction.md`，未提交）：事实来源。**指向**——其「后续：局部脚本评估」中「优先考虑把临时 worktree 放在主仓之外的已授权可写位置」的本仓低价替代方案。
 
 **本提案不重复它们**：现有 `.gitignore` 覆盖了其余本地观察路径，唯独缺 worktree 目录；报告提出的「外置仓外」方案改动大且收益相同。差异化：一行忽略线消除该具体告警源。
 
-## 2. 拟改
+## 2. 拟改（2026-12-21 复评扩范围）
 
-`.gitignore`「本地会话 / 临时续接记录」区块追加一行：
+`.gitignore`「本地会话 / 临时续接记录」区块追加 4 行：
 
 ```text
 .ai/registry-worktrees/
+.ai/*.bak-*
+.claude/settings.local.json
+.claude/*.bak-*
 ```
 
-可选一并评估：`.claude/` 本地备份文件的忽略策略（当前 `?? .claude/` 亦触发告警；`.claude/` 含可提交配置与本地备份混杂，若只忽略备份形态可写 `*.bak-*` 类窄规则，避免把整个 `.claude/` 推入忽略）。
+- 原主线 `registry-worktrees/` 行保留（仓内 worktree 已清、目录残留为空，防未来复发）。
+- 扩范围两行 `*.bak-*` 窄规则：2026-12-21 `git check-ignore` 实查确认 `?? .ai/` 与 `?? .claude/` 的真实成因恰为两个备份文件（handoff rollup 术前 `.bak` 与 settings 本地配置 `.bak`），原提案「备份形态窄规则」候选转正选；`.ai/*.log` 已被本文件既有全局 `*.log` 行覆盖，不重复添加。
+- `.claude/settings.local.json` 行：Claude Code 官方本地私有配置（本机现由用户全局 ignore 文件覆盖，入仓忽略线消除跨机依赖）；窄规则不忽略整个 `.claude/`，保留未来可提交配置（如 `.claude/settings.json`）空间。
 
 ## 3. 版本影响
 
@@ -44,6 +50,11 @@
 
 ## 5. 验证方式
 
-1. 在 `.ai/registry-worktrees/` 存在时运行 `git status --porcelain`：不再出现 `?? .ai/`。
-2. `git worktree list` 仍能列出两个 worktree（忽略线不影响 worktree 机制）。
+1. 改后运行 `git status --porcelain`：`?? .ai/` 与 `?? .claude/` 不再出现（备份文件与本地配置均被覆盖）。
+2. 未来创建仓内 worktree 时 `git worktree list` 正常列出（忽略线不影响 worktree 机制）。
 3. `scripts/check-template.*` 自检 EXIT=0（`.gitignore` 变更不触发同步清单断言）。
+
+## 处理记录
+
+- 2026-12-10：triage 拍板延后（动机场景随当日仓内 worktree 清理消失；v1.86.9 advisory 退出语义落地后剩余收益评估为外观降噪；下次实际创建仓内 worktree 时复评——原头部状态行注记）。
+- 2026-12-21：C1 triage 复评拍板「捞回 + 扩范围」（用户点单），同批实施。triage 阶段初判噪音源为 check 日志 + `.bak` + `.claude/`，实施前 `git check-ignore` 精确核实校正：`.ai/*.log` 已被全局 `*.log`（.gitignore :25）覆盖、`settings.local.json` 已被用户全局 ignore 文件覆盖，`?? .ai/` 与 `?? .claude/` 真实成因恰为两个 `.bak-*` 备份文件——与原提案 §2「备份形态窄规则」候选吻合，转正选。实施：`.gitignore` +4 行 + 本提案状态更新（chore PR）；Release impact = none（`.gitignore` 与 `_governance/_proposals/` 均不下行、不入版本递增）。存量 `.ai/` 顶层 check 日志违反 global-rules §5「.ai/ 内部白名单」纪律，但已被 gitignore 兜底，物理清理待用户点单（不阻塞本批）。
