@@ -6,6 +6,16 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.87.3（2026-12-26）
+
+PATCH 单回流提案（LUMEN-DEMO 回流 issue #713「TEMPLATE-UPGRADE：implementation-lifecycle §5 补「实现方案评审分层」（自评审节默认 + 条件式独立上下文评审档）」；C1 2026-12-26 triage 引用核实属实——`implementation-lifecycle-rules.md` 全文无评审分层 / Tier 命中，§5 首段为方案呈报要求、§5.1 六问管设计面、§4.1 管执行后留痕，互补不重叠；用户拍板「按建议办」：两回流案拆 PR 分开、#713 先行、落点微调 §5.1 之后新 §5.2 保持编号连续）：
+
+- **`ai/implementation-lifecycle-rules.md` §5 +1 小节（§5.2 实现方案评审分层）**：Tier 0 自评审节默认（五项固定清单：范围合规 / 事实实查完备 / 验证映射 / 兼容面与后门 / 回滚预案；轻量任务可裁剪留痕，与 §4.1 同口径）；Tier 1 独立上下文评审条件档（≥10 文件 / 核心层契约 / 不可逆操作触发；给材料不给思路、对抗式指令、findings 确认 / 存疑两档、评审通道无写权限、作者逐条回应 + 人工拍板处置流；评审输入清单增强四条：模块级可调用对象含懒导入与异常吞没路径、测试 mock.patch 字符串目标、对账断言写明源码级 / 运行时口径、回滚与原子提交边界成文）；Tier 2 跨模型评审最高档（通道选型变体、自包含评审包复用 §4.1 形态、触发收窄）；已知边界随节声明（自评审 ≈ 作者自知边界 / 独立评审消解上下文层不消解模型层相关性 / 正确性最终兜底是执行验证层）。
+- **镜像入库**：`_governance/_proposals/_remote-issues/issue-713.md`（2026-12-26 C1 triage 镜像，EOF 清尾后入库；#712 棘轮参考实现走另一 PR）。
+- 边界：单文件 +1 advisory 小节内容级增补，无脚本、无 CI、无 check-template 断言变更；与 §5.1 六问互补不重复（六问查设计文档能否支撑开工、编码前；本节查执行方案有无遗漏与越界、呈报时）；与 §4.1 分工互补（执行后入库留痕 vs 呈报时过滤）；与 rules-core Checkpoint Mode 各守一段（执行中防跑飞）；免 MECH / TOOL 登记（无新机制无新脚本）。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检 + CI template-check；patch 判据：既有同步文件内容级增补，无新能力层级 / 下游采用面 / 迁移（PATCH 豁免 e2e 回归）。
+
 ## v1.87.2（2026-12-21）
 
 PATCH 单回流提案（LUMEN-DEMO 回流 issue #704「TEMPLATE-UPGRADE：web-fullstack-profile 补「受控弹层可访问性核对」advisory（aria-modal 与焦点归还的受控用法实证）」；C1 2026-12-21 triage 引用核实属实——`web-fullstack-profile.md` 全文无 aria-modal / 受控弹层 / 焦点归还内容，§10「承载方式默认判据」bullet 在案为插入锚点；用户拍板「两回流案拆 2 PR 分开发」，随 #706（v1.87.1）合并后串行落地）：
