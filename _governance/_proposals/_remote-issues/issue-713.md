@@ -1,7 +1,7 @@
 # GitHub Issue #713: TEMPLATE-UPGRADE：implementation-lifecycle §5 补「实现方案评审分层」（自评审节默认 + 条件式独立上下文评审档）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/713
-> State: OPEN
+> State: CLOSED（2026-12-26 关闭附锚点：PR #714 squash `79bee23`（v1.87.3——implementation-lifecycle §5.2 实现方案评审分层：Tier 0 自评审节默认 + Tier 1 独立上下文评审条件档 + Tier 2 跨模型可选；落点微调说明与吸收范围见 issue 关闭评论）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-26T00:24:01Z
