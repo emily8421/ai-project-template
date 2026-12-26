@@ -1,7 +1,7 @@
 # GitHub Issue #719: TEMPLATE-UPGRADE：评审分层 §5.2 Tier 0 增补「独立成轮」形态 + 评审对象口径扩展到设计文档
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/719
-> State: OPEN
+> State: CLOSED（2026-12-26 关闭附锚点：PR #720 squash `ed24b87`（v1.88.1——§5.2 首句评审对象扩展到设计文档定稿评审 + Tier 0 增补「独立成轮」自评审变体 + 节尾新增「适用对象与已有评审通道的分工」导航段（维护者扩围拍板）+ review-guide 总纲索引行与互补关系条目；吸收范围见 issue 关闭评论））
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-26T08:02:51Z
