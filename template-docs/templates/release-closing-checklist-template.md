@@ -31,7 +31,7 @@
 | 契约（DB / API）变更 | `docs/06` / `docs/07` 契约矩阵与迁移 / seed / 回滚记录 | 对应矩阵区尾顺延 |
 | schema / 数据结构变更 | schema 声明文件 + 迁移脚本 | 项目 schema / migration 目录 |
 | 需求层变更 | `docs/02` / `docs/03` 追溯链与路线图 | 对应 REQ / Phase 矩阵 |
-| 体量基线变化 | file-size 类棘轮基线登记 | 项目质量基线文件 |
+| 体量基线变化 | file-size 类棘轮基线登记（机制见 `web-fullstack-profile.md` §5.4，实操与登记标准见 `file-size-ratchet-playbook.md`） | 项目质量基线文件 |
 | 用户入口变化 | README / 阶段指针 / 手册元信息刷新 | 各入口文件的状态 / 版本行 |
 | 评估 / 审计落盘 | `docs/research/YYYY-MM-DD-*.md` | research 分区（不占 `00-09` 编号） |
 | UI 惯例 / 设计基线变化 | UI 惯例基线对照记录 | 项目设计基线文件 |
