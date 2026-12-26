@@ -6,6 +6,19 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.88.0（2026-12-26）
+
+MINOR 单回流提案（LUMEN-DEMO 回流 issue #712「TEMPLATE-UPGRADE：web-fullstack-profile §5.3 补「文件膨胀阈值棘轮」参考实现（声明单源 + 基线 reason 机制）」；C1 2026-12-26 triage 核实——目标缺口现行版本未吸收、与 v1.84.0 三层体系（回流 issue #374）为谱系承接非重复（彼批「阈值棘轮」措辞收窄为「阈值信号」，机器约束未落地）、v1.84.0 release-closing 按需件表已预留「棘轮基线」行；用户拍板「按建议办」：playbook 纳入（minor 判据 = 新增同步清单文件 = 新下游采用面，#701 v1.87.0 同判据）、落点微调 §5.3 之后新 §5.4）：
+
+- **`template-docs/profiles/web-fullstack-profile.md` §5 +1 小节（§5.4 棘轮参考实现（可选接入））**：L3 阈值信号之上的机器约束四要点——阈值声明单源（规则表一份机器可读声明文件，检查脚本与文档表都从它派生）/ 超限基线 + reason 必填（基线条目理由字段非空校验，缺理由 = 失败）/ 登记标准（拆分优先对照 §5.1 职责表、理由 + 批次锚点、cap 只升不降、降至阈值内摘除随批登记）/ 形态与力度（脚本按栈自实现、本节 advisory 不强制接入、不引入 check-template 断言、接入与否在 `docs/05-tech-spec.md` 声明）；节尾注记 #374 谱系承接关系。
+- **新增 `template-docs/templates/file-size-ratchet-playbook.md`**：§5.4 配套实操手册——机制概览（两类违规 + 棘轮语义 + 声明单源）/ 脚本结构要点五条（自身路径定位仓库根、换行符计数口径显式声明、覆盖面摘要输出、reason 校验失败文案给处置入口、新增违规与基线违规分开报）/ 登记标准全文（拆分优先、四要素、cap 只升不降、摘除随批登记）/ 常见坑三条 / 接入声明与版本收口联动。
+- **`template-docs/templates/release-closing-checklist-template.md` §2 按需件行交叉指认**：「体量基线变化 → file-size 类棘轮基线登记」行补 §5.4 与 playbook 指针（v1.84.0 预留行补机制落点闭环）。
+- **`template-sync.json` `files_all` +1**：`template-docs/templates/file-size-ratchet-playbook.md`。
+- **镜像入库**：`_governance/_proposals/_remote-issues/issue-712.md`（2026-12-26 C1 triage 镜像，EOF 清尾后入库）。
+- 边界：advisory 参考实现说明，无跨语言通用脚本、无 CI 门、无 check-template 断言变更（与 `rd-data-chain.md` §4 避免过度治理口径一致）；采用项目获得防膨胀机制图纸，未采用项目零影响（可选接入 + 项目声明，不要求迁移）；与 §5.1 职责表 / §5.3 阈值信号分工互补（拆分处置入口 / 事后信号 / 机器约束，三层各守一段）；免 MECH / TOOL 登记（无新模板机制无新模板仓脚本，接入侧脚本由派生项目自实现）。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检 + **L3 e2e**（MINOR 新增同步清单文件：`bash scripts/e2e-sync-check.sh` R1-R3 自动化 + sync-all-derived 烟测，R4-R6 机制文件零改动核对，报告落盘 `.ai/e2e-reports/2026-12-26-v1.88.0.md`）+ CI template-check；minor 判据：新增同步范围结构文件（playbook 进 `files_all`）= 新下游采用面。
+
 ## v1.87.3（2026-12-26）
 
 PATCH 单回流提案（LUMEN-DEMO 回流 issue #713「TEMPLATE-UPGRADE：implementation-lifecycle §5 补「实现方案评审分层」（自评审节默认 + 条件式独立上下文评审档）」；C1 2026-12-26 triage 引用核实属实——`implementation-lifecycle-rules.md` 全文无评审分层 / Tier 命中，§5 首段为方案呈报要求、§5.1 六问管设计面、§4.1 管执行后留痕，互补不重叠；用户拍板「按建议办」：两回流案拆 PR 分开、#713 先行、落点微调 §5.1 之后新 §5.2 保持编号连续）：
