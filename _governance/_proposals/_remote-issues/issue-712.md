@@ -1,7 +1,7 @@
 # GitHub Issue #712: web-fullstack-profile §5.3 补「文件膨胀阈值棘轮」参考实现（声明单源 + 基线 reason 机制）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/712
-> State: OPEN
+> State: CLOSED（2026-12-26 关闭附锚点：PR #715 squash `1fbd9a4`（v1.88.0——web-fullstack-profile §5.4 棘轮参考实现（可选接入）+ `file-size-ratchet-playbook.md` 新增进同步清单 + release-closing 按需件行双指针；playbook 纳入拍板与谱系承接说明见 issue 关闭评论）；吸收范围见 `_governance/_archive/proposals/README.md` 索引表）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-25T04:59:31Z
