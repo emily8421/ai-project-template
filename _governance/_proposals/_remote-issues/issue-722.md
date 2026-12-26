@@ -1,7 +1,7 @@
 # GitHub Issue #722: TEMPLATE-UPGRADE：评审分层 §5.2 增补编码批实现方案档位基线 + 升双轮条件（第五实例实证）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/722
-> State: OPEN
+> State: CLOSED（2026-12-26 关闭附锚点：PR #723 squash `116fcfa`（v1.88.2——§5.2 导航段增补编码批实现方案 / 任务卡缺省档位基线（默认 Tier 0 独立成轮；复述协议 / 契约面细节、引入设计外新技术决策或跨端 / 跨仓影响时升双轮，判定原则不动）+ 来源注记段第五实例实证注记（Tier 1 误报率 1/12≈8% 机制实例首次非零、与第四实例漏报呈对称风险、两轮盲区互补第 2 例）；吸收范围见 issue 关闭评论））
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-26T10:58:55Z
