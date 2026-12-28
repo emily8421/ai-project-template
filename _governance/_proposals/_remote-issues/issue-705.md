@@ -1,11 +1,11 @@
 # GitHub Issue #705: TEMPLATE-UPGRADE：ai-cli-setup 症状速查表补「会话内常驻 dev 栈的分离启动纪律」（后台化 × 会话生命周期 × env 不透传）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/705
-> State: OPEN
+> State: CLOSED（2026-12-21 关闭附锚点：PR #706 squash `02b2f5c`（v1.87.1——`ai-cli-setup.md` §6 症状速查表 +2 行 + 表尾纪律段 +1：会话内常驻 dev 栈分离启动纪律（env 继承 × 会话生命周期）；吸收范围见 CHANGELOG v1.87.1 与 issue 关闭评论）；镜像曾 stale OPEN，2026-12-28 C1 刷新订正）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-21T04:19:11Z
-> Updated: 2026-12-21T04:19:11Z
+> Updated: 2026-12-21T12:27:01Z
 > Mirrored at: 2026-12-21T10:21:29Z
 > Mirror status: raw remote issue copy for local triage; GitHub issue remains source of comments and closure state.
 
