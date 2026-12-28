@@ -6,6 +6,20 @@
 
 模板版本采用三段式 `vMAJOR.MINOR.PATCH`，以根目录 `VERSION` 为单一审计入口。版本是发布边界，不是提案数量边界；提案收件箱增长不触发版本递增，只有合并到同步范围内并改变模板行为或下游同步判断的 PR 才判断 `PATCH / MINOR / MAJOR`。`ai/global-rules.md` 顶部仅记录全局规则自身版本。
 
+## v1.88.4（2026-12-28）
+
+PATCH 领域层生命周期骨架连接件（模板维护者提案 `TEMPLATE-UPGRADE-domain-lifecycle-skeleton.md`，2026-12-28 拍板 P1-P4 全按 AI 建议后实施；三层布局与多领域语义不重开 domain-layout 提案 C-001~C-005 任何裁决，纯文档连接件 + 状态订正）：
+
+- **`template-docs/profiles/domain-templates.md` 五处**：§2.0 新增「领域层生命周期总览（一页图）」——普通派生 → 候选观察 → 三条件评估 → A20 建 L2 → L2 演进 / L3 派生 → 回流分级的状态机 + 形态先行 / 领域后置判分线 + 阶段责任文件指针；§2 候选观察由散文段改台账表（Web 类迁入；App 类 / 工具类空行登记——P4 拍板，登记即观察档位全语义，无承诺）；§4 新增回流分级判据（touch-set：涉 `template-sync.json` 清单内文件 → 上浮 L1，仅 `domain/*` 与 L2 自有件 → L2 自治；判据锚定机器事实源）；§4.1 新增 L2→L3 下行同步过渡期标准流程成文（前置 / 流程 / 边界 / my-agent 首轮试点随下次真实需求——P3 拍板）；§0 与 §8 Batch 2 状态订正（agent-system-template 实证：2026-07 建仓 / 2026-09-10 v1.75.0 布局迁移 / `--domain-template` 同步至 v1.86.10，registry 实查——文档状态与现实对齐）。
+- **`template-docs/maintainer/domain-derived-scenarios-template.md` §6 +1 节**：L3→L2 回流分级判据（touch-set 同源，与 §4 互为指针不双写细则）。
+- **`ai/index.md` §3 任务路由表 +1 行领域条件路由**（advisory：仓库存在 ai/domain-rules.md 或根级 domain/ 时附加读取领域规则 / 剧本；普通直连仓不触发；P2 拍板）。断言口径注记：路由行内 L2 专属件（ai/domain-rules.md / domain/scenarios.md——仅存在于领域仓，母模板不下发）以描述性文字书写、不入反引号指针形态，与「AI 规则索引」自检断言（index.md 反引号引用的 `ai/` 文件必须在本仓存在）的条件性语义对齐；行内反引号指针仅保留母模板在仓文件（`ai/project-rules.md` / `template-docs/profiles/domain-templates.md`）。
+- **提案入库**：`_governance/_proposals/TEMPLATE-UPGRADE-domain-lifecycle-skeleton.md`（实施批随批入库；归档按惯例随合并后归档批 `git mv` + 索引登记）。
+- **三件套**：v1.88.4。
+
+边界：纯文档连接件，无脚本、无 CI 门、无 check-template 断言变更、不改同步清单与 files_domain 组结构、不新增目录；registry 不加 Domain 列（第 2 个 L2 建仓时随批评估——YAGNI）；my-agent L2→L3 试点不在本批（P3）；inheritance 提案文件本身不动（其 Batch 3 / Batch 4 口径维持）。
+
+验证：md-clean 触达面 + `git diff --check` + `check-template.sh --summary` 全量自检（index.md 路由表变更随一致性断言核对）+ CI template-check；patch 判据：advisory 文字增补与状态订正，无新能力层级 / 下游采用面 / 迁移（`files_domain` 组与 `domain/` 保留名均已存在；PATCH 豁免 L3 e2e）。
+
 ## v1.88.3（2026-12-28）
 
 PATCH 双回流提案合批（LUMEN-DEMO 回流 issue #725「TEMPLATE-UPGRADE：评审分层 §5.2 Tier 1 触发条件增补「用户点名 / 小批主动申请」通道（第六实例小批实证）」+ issue #726「TEMPLATE-UPGRADE：评审分层 §5.2 Tier 0 验证映射增补断言可证伪性锚点（假绿断言近族两例实证）」；C1 2026-12-28 triage 核实——Tier 1 触发句与 Tier 0 ③ 锚点逐字实查在场，Tier 1 无点名通道而 Tier 2 显式含「用户点名」的不对称属实，dedup「点名 / 验证映射 / 可证伪」in:title 全量检索零重叠，#713/#719/#722 均 CLOSED COMPLETED；两案同文件同追加锚点合批单 PR（v1.86.7 双提案一版先例）；校正 1 处：#726 引「#713 评审输入清单增强第四条」现行文本序为第 3 项，实质内容逐字在场，随批注记）：

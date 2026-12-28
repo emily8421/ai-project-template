@@ -122,6 +122,8 @@ scripts/check-domain-derived-sync.sh
 - 领域专属工具、字段、流程和客户约束。
 - 尚未在多个领域项目验证的候选做法。
 
+**回流分级判据（touch-set，与母模板 `domain-templates.md` §4 同源）**：以同步清单为客观分界——改动涉及母模板 `template-sync.json` 任一清单内文件 → 属通用层，L2 提炼去项目化后上浮 L1；仅涉 `domain/*`、`ai/domain-rules.md`、`domain-template-sync.json` 等 L2 自有件 → L2 自治吸收，不上浮。提案须注明触碰文件清单供 triage 复核。
+
 ## 7. 领域模板发布后的下游同步
 
 领域模板发布后，维护者应给领域派生项目一份同步说明：
