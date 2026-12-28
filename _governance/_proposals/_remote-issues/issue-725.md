@@ -1,7 +1,7 @@
 # GitHub Issue #725: TEMPLATE-UPGRADE：评审分层 §5.2 Tier 1 触发条件增补「用户点名 / 小批主动申请」通道（第六实例小批实证）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/725
-> State: OPEN
+> State: CLOSED（2026-12-28 关闭附锚点：PR #727 squash `0a37000`（v1.88.3，CI PASS 16s——§5.2 Tier 1 触发句尾增补「三条件为建议基线而非资格门槛：用户点名或小批作者主动申请为合法启用通道」，第六实例实证随句留痕；来源注记段第六实例增量来源句入库）；吸收范围见 issue 关闭评论）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-27T09:35:49Z

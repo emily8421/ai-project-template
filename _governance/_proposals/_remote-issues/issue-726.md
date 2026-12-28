@@ -1,7 +1,7 @@
 # GitHub Issue #726: TEMPLATE-UPGRADE：评审分层 §5.2 Tier 0 验证映射增补断言可证伪性锚点（假绿断言近族两例实证）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/726
-> State: OPEN
+> State: CLOSED（2026-12-28 关闭附锚点：PR #727 squash `0a37000`（v1.88.3，CI PASS 16s——§5.2 Tier 0 ③ 验证映射增补断言可证伪性锚点要求〔防恒真 / 空芯断言假绿〕；来源注记段近族两例来源句 + 「增强第四条」编号校正注记入库）；吸收范围见 issue 关闭评论）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-27T09:36:05Z
