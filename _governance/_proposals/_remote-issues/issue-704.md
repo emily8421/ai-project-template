@@ -1,11 +1,11 @@
 # GitHub Issue #704: TEMPLATE-UPGRADE：web-fullstack-profile 补「受控弹层可访问性核对」advisory（aria-modal 与焦点归还的受控用法实证）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/704
-> State: OPEN
+> State: CLOSED（2026-12-21 关闭附锚点：PR #709 squash `dbf5d40`（v1.87.2——`web-fullstack-profile.md` §10「承载方式默认判据」+1 advisory bullet：受控弹层可访问性核对，假信号判读互链 cdp-probe-pitfalls.md；吸收范围见 CHANGELOG v1.87.2 与 issue 关闭评论）；镜像曾 stale OPEN，2026-12-28 C1 刷新订正）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-21T04:19:06Z
-> Updated: 2026-12-21T04:19:06Z
+> Updated: 2026-12-21T12:51:52Z
 > Mirrored at: 2026-12-21T10:21:29Z
 > Mirror status: raw remote issue copy for local triage; GitHub issue remains source of comments and closure state.
 
