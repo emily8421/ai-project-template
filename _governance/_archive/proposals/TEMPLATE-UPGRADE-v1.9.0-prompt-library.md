@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: Prompt Library 拆分与 INIT-PROMPT 瘦身
+# TEMPLATE-UPGRADE: Prompt Library 拆分与 INIT-PROMPT 瘦身
 
 > 类型：模板仓库内直接发起的模板优化提案。
 > 状态：随本次模板 PR 落地后归档。

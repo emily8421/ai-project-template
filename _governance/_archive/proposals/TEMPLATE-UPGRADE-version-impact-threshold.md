@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: 版本影响门槛收敛
+# TEMPLATE-UPGRADE: 版本影响门槛收敛
 
 > 来源：2026-07-09 维护会话中对 `MINOR` 增长过快的复盘
 > 状态：已在本 PR 落地，合并后归档

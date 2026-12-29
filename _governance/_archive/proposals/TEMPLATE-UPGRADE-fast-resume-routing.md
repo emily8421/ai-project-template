@@ -29,4 +29,3 @@
 - `git diff --check`
 - `powershell.exe -ExecutionPolicy Bypass -File scripts/check-template.ps1`
 - 如环境具备 Git Bash，再运行 `bash scripts/check-template.sh`
-

@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE Patch: Document Lifecycle Generation Rules
+# TEMPLATE-UPGRADE Patch: Document Lifecycle Generation Rules
 
 > 对应提案：`_proposals/TEMPLATE-UPGRADE-document-lifecycle-generation-rules.md`
 >
@@ -496,5 +496,3 @@ v1.8.0
 3. `INIT-PROMPT.md` 不再重复承载全部文档生命周期细则，而是引用 `ai/document-lifecycle-rules.md`。
 4. 新建派生项目时，AI 能在生成任何 `docs/` 文档前列出输入、约束、允许修改范围和下游影响。
 5. 使用 §10 checklist 能检查愿景 → U-ID → REQ → Phase → 设计 → Sprint → 验证 → 代码的追溯链。
-
-
