@@ -44,4 +44,3 @@
 
 - 运行 `git diff --check`。
 - 运行 `bash scripts/check-template.sh`。
-

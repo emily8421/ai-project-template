@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: 前端交互设计文档规则
+# TEMPLATE-UPGRADE: 前端交互设计文档规则
 
 > 来源：GitHub issue #81（https://github.com/emily8421/ai-project-template/issues/81）与 #86（https://github.com/emily8421/ai-project-template/issues/86）。
 > 类型：派生项目回流的模板优化提案。

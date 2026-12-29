@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: 领域模板派生场景引导
+# TEMPLATE-UPGRADE: 领域模板派生场景引导
 
 > 来源：2026-07-09 维护会话中关于 `agent-system-template` 独立领域模板创建流程的复盘
 > 状态：已在本 PR 落地，合并后归档

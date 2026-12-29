@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: Issue 提案收件箱与维护者 triage 场景
+# TEMPLATE-UPGRADE: Issue 提案收件箱与维护者 triage 场景
 
 > 来源：模板维护者。
 > 类型：模板仓库内直接发起的模板优化提案。

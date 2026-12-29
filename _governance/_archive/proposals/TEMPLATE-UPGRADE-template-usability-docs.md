@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: 模板易用性文档补强
+# TEMPLATE-UPGRADE: 模板易用性文档补强
 
 > 来源：模板维护者
 > 状态：处理中（Batch 1 / Batch 2 / Batch 3 已落地；Batch 4 扩展 scaffold 模板落地中，待 PR 合并后归档）

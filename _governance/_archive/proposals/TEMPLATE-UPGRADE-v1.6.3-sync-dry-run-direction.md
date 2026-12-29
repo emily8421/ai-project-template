@@ -37,4 +37,3 @@
 - 运行 `git diff --check`。
 - 运行 `bash -n scripts/sync-template.sh scripts/check-template.sh`。
 - 运行 `bash scripts/check-template.sh`。
-

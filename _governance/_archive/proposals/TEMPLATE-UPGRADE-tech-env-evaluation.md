@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: 技术路线与环境支撑评估机制
+# TEMPLATE-UPGRADE: 技术路线与环境支撑评估机制
 
 > 来源：GitHub issue #87（https://github.com/emily8421/ai-project-template/issues/87）。
 > 类型：派生项目回流的模板优化提案。

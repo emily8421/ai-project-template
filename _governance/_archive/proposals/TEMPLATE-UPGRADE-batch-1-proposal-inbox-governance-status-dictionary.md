@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: 提案收件箱本地镜像、分批治理与横切状态词典
+# TEMPLATE-UPGRADE: 提案收件箱本地镜像、分批治理与横切状态词典
 
 > 来源：GitHub issue #111、#117；本地镜像：`_proposals/_remote-issues/issue-111.md`、`_proposals/_remote-issues/issue-117.md`
 > 参考：本地提案分支 `proposal/docs-system-generation-guidance-main` 中的 `TEMPLATE-UPGRADE-docs-system-generation-guidance.md`

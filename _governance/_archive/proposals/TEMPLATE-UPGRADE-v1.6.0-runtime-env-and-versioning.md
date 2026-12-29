@@ -78,4 +78,3 @@
 - 下游项目同步后会获得新的环境采集脚本、Prompt、自检和版本策略。
 - 下游项目需运行 `scripts/collect-env.ps1` 生成 `docs/env/local-env.md`，并人工补齐资源边界。
 - 已有项目若未迁移 `ai/project-rules.md` §2.5，可在同步后人工补充。
-

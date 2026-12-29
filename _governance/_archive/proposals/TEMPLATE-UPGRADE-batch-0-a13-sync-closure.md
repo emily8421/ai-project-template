@@ -1,4 +1,4 @@
-﻿# TEMPLATE-UPGRADE: A13 场景完整闭环说法补充
+# TEMPLATE-UPGRADE: A13 场景完整闭环说法补充
 
 > 来源：GitHub issue #118（本地镜像：`_proposals/_remote-issues/issue-118.md`）
 > 类型：模板优化提案
