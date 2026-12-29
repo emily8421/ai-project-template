@@ -1,7 +1,7 @@
 # GitHub Issue #729: UI 设计反 AI 味评审维度（五信号族判定表 + Tier 0/1 注入）
 
 > Source URL: https://github.com/emily8421/ai-project-template/issues/729
-> State: OPEN（2026-12-29 镜像，triage 输入）
+> State: CLOSED（2026-12-29 关闭附锚点：PR #733 squash `3815105`（v1.89.0，CI PASS template-check）——新增 `ai/doc-standards/ui-anti-slop-baseline.md`（五信号族判定表 + 8 例校准集 + Tier 0 对照纪律 + UI lens 指令 + 力度边界 + 四向去重节）+ ILR §5.2 UI lens 注入 + 指针 ×3 + sync-list 登记 + fixture 计数 12→13 + 防滞后断言 ×3；拍板 P1-P4 全按 AI 建议；吸收范围与校正 2 项见 issue 关闭评论）
 > Labels: proposal, from:LUMEN_demo_T2.1
 > Author: emily8421
 > Created: 2026-12-28T08:46:42Z
